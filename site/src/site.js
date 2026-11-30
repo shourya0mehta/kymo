@@ -50,7 +50,7 @@
     return { svg, st, draw, mood(m) { st.mood = m; draw(); } };
   };
   const pet = $("#pet");
-  const hero = mascot(pet), navm = mascot($("#navpet")), dogm = mascot($("#dogpet"), "calm");
+  const hero = mascot(pet), navm = mascot($("#navpet"));
   const state = hero ? hero.st : { mood: "busy" };
   const drawPet = () => hero && hero.draw();
   let moodTimer = 0;
@@ -156,7 +156,7 @@
     render(true);
     setMood(late ? "alarm" : "calm");
     if (!reduce.matches && pet) { pet.classList.remove("hop"); pet.getBoundingClientRect(); pet.classList.add("hop"); }
-    read.innerHTML = `<b>${label}</b>: the screen changed <span class="${late ? "late" : ""}">${Math.round(ms)} ms</span> after the ${from}. ${late ? "Over the 100 ms budget, so kymo would flag it." : "Inside the 100 ms budget."}`;
+    read.innerHTML = `<b>${label}</b> <span class="${late ? "late" : ""}">${Math.round(ms)} ms</span> after the ${from}. ${late ? "Over budget, so kymo flags it." : "Inside the budget."}`;
   };
 
   // Snappy: the pressed style is the answer, so time from the press to the next frame.
@@ -208,8 +208,8 @@
       slab.dataset.right = right ? "1" : "";
       slab.style.transform = right ? `translateX(${dist}px)` : "";
       say(spec, fixed
-        ? `<span class="good">Passes.</span> It slides ${dist} px over 240 ms on a decelerating curve, using transform.`
-        : `<span class="bad">MOT-09</span> The panel jumped ${dist} px in a single frame, with no transition.`);
+        ? `<span class="good">Passes.</span> Slides ${dist} px in 240 ms, easing out.`
+        : `<span class="bad">MOT-09</span> Jumped ${dist} px in one frame.`);
     },
     pop(spec, fixed) {
       const stage = spec.querySelector(".stage");
@@ -218,8 +218,8 @@
       t.textContent = "Link copied to your clipboard";
       stage.replaceChildren(t);
       say(spec, fixed
-        ? `<span class="good">Passes.</span> It rises 10 px and fades in over 180 ms.`
-        : `<span class="bad">MOT-09</span> A surface covering ${((t.offsetWidth * t.offsetHeight) / (innerWidth * innerHeight) * 100).toFixed(1)}% of the screen appeared fully formed.`);
+        ? `<span class="good">Passes.</span> Rises and fades in over 180 ms.`
+        : `<span class="bad">MOT-09</span> Appeared fully formed, ${((t.offsetWidth * t.offsetHeight) / (innerWidth * innerHeight) * 100).toFixed(1)}% of the screen.`);
     },
     vanish(spec, fixed) {
       const stage = spec.querySelector(".stage");
@@ -229,7 +229,7 @@
         back.className = "notice";
         back.textContent = "Your trial ends in 3 days. Add a card to keep this workspace.";
         stage.replaceChildren(back);
-        say(spec, "The notice is back. Dismiss it again to compare.");
+        say(spec, "Back again. Dismiss it to compare.");
         return;
       }
       if (fixed) {
@@ -237,8 +237,8 @@
         n.addEventListener("animationend", () => n.remove(), { once: true });
       } else n.remove();
       say(spec, fixed
-        ? `<span class="good">Passes.</span> It fades out over 160 ms on an accelerating curve, then leaves.`
-        : `<span class="bad">MOT-10</span> The notice vanished in one frame, with no exit.`);
+        ? `<span class="good">Passes.</span> Fades out in 160 ms, then leaves.`
+        : `<span class="bad">MOT-10</span> Vanished in one frame, no exit.`);
     },
     hover(spec, fixed) {
       const [a, b] = spec.querySelectorAll(".pair span");
@@ -248,22 +248,22 @@
       const moved = Math.round(b.getBoundingClientRect().left - x0);
       setTimeout(() => a.classList.remove("bold", "tint"), 1100);
       say(spec, fixed
-        ? `<span class="good">Passes.</span> Hover changes colour, so nothing around it moves.`
-        : `<span class="bad">STAB-02</span> Hovering Follow pushed Message ${moved} px to the right.`);
+        ? `<span class="good">Passes.</span> Only the colour changes.`
+        : `<span class="bad">STAB-02</span> Hover pushed Message ${moved} px right.`);
     },
     wait(spec, fixed) {
       const s = spec.querySelector(".saving");
       clearTimeout(s._t);
       if (fixed) {
         s.innerHTML = `<span class="spin" aria-hidden="true"></span>Saving...`;
-        say(spec, `<span class="good">Passes.</span> It says Saving right away, then Saved.`);
+        say(spec, `<span class="good">Passes.</span> Says Saving at once, then Saved.`);
       } else {
         s.textContent = "Save profile";
-        say(spec, `Waiting... nothing has changed yet.`);
+        say(spec, `Waiting... nothing has changed.`);
       }
       s._t = setTimeout(() => {
         s.textContent = "Saved";
-        if (!fixed) say(spec, `<span class="bad">WAIT-01</span> For 1.2 s after the click, nothing on screen changed.`);
+        if (!fixed) say(spec, `<span class="bad">WAIT-01</span> Nothing changed for 1.2 s.`);
         s._t = setTimeout(() => { s.textContent = "Save profile"; }, 1400);
       }, 1200);
     },
@@ -273,8 +273,8 @@
       ringed.hidden = !fixed;
       (fixed ? ringed : bare).focus({ focusVisible: true });
       say(spec, fixed
-        ? `<span class="good">Passes.</span> A 2 px ring shows where focus is.`
-        : `<span class="bad">CRAFT-02</span> The button has keyboard focus and looks exactly the same.`);
+        ? `<span class="good">Passes.</span> A 2 px ring shows focus.`
+        : `<span class="bad">CRAFT-02</span> Focused, but looks the same.`);
     },
   };
   // the Archive buttons answer a press too; a demo button that does nothing is a dead click
@@ -373,7 +373,7 @@
   addEventListener("load", buildTrace);
 
   // ---------- which section you are reading: the nav link underlines and the nav mascot reacts ----------
-  const moods = { top: "busy", catches: "alarm", loop: "busy", report: "busy", rules: "busy", proof: "calm", install: "calm" };
+  const moods = { top: "busy", catches: "alarm", loop: "busy", report: "busy", rules: "busy", install: "calm" };
   const links = Array.from(document.querySelectorAll(".nav nav a"));
   const reading = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -398,23 +398,6 @@
   }
 
   // ---------- entrances, only where arrival order means something ----------
-  const count = (el, delay) => {
-    const from = Number(el.dataset.from), to = Number(el.dataset.to);
-    // hold the wider of the two widths (measured now, with the real font), so counting never nudges the words beside it
-    el.textContent = String(to);
-    const wTo = el.getBoundingClientRect().width;
-    el.textContent = String(from);
-    el.style.minWidth = `${Math.max(wTo, el.getBoundingClientRect().width).toFixed(2)}px`;
-    setTimeout(() => {
-      const t0 = performance.now(), D = 640;
-      const tick = (now) => {
-        const k = Math.min(1, (now - t0) / D);
-        el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, delay);
-  };
   const prepTrace = (box) => {
     const svg = box.querySelector(".trace-box svg");
     if (!svg) return null;
@@ -451,17 +434,12 @@
     const kind = box.dataset.enter;
     if (kind === "stagger") {
       arrive(Array.from(box.children), 60);
-      box.querySelectorAll(".num").forEach((n, i) => count(n, 180 + i * 60));
     } else if (kind === "loop") {
       box.classList.remove("pre-line");
       arrive(Array.from(box.children), 90);
     } else if (kind === "report") {
       arrive([box], 0);
       if (box._trace) drawTrace(box._trace, 260);
-    } else if (kind === "dogfood") {
-      arrive([box], 0);
-      // the audit found five problems; it settles once they are fixed
-      setTimeout(() => { if (dogm) dogm.mood("calm"); }, 900);
     }
   };
   const below = (el) => el.getBoundingClientRect().top > innerHeight * 0.9;
@@ -480,8 +458,6 @@
       items.forEach((el) => el.classList.add("pre"));
       if (kind === "loop") box.classList.add("pre-line");
       if (kind === "report") box._trace = prepTrace(box);
-      if (kind === "dogfood" && dogm) dogm.mood("alarm");
-      box.querySelectorAll(".num").forEach((n) => { n.textContent = n.dataset.from; });
       entering.observe(box);
     }
     // printing or saving shows everything

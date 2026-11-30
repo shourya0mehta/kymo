@@ -16,7 +16,7 @@ What kymo does on each route and viewport: presses every control it can see (and
    - A clone the user already has: `node <clone>/dist/cli.js --help`. Ask where it is if you don't know.
    - Otherwise clone it: `git clone https://github.com/shourya0mehta/kymo ~/kymo && cd ~/kymo && npm install` (this also builds `dist/`), then use `node ~/kymo/dist/cli.js`.
 
-   If the first audit says Chromium is missing, run `npx playwright install chromium` in the kymo folder. Skip that where Chromium is already installed.
+   If the first audit says Chromium is missing, run `npx playwright install chromium` in the kymo folder. Where a Chromium is already installed but Playwright doesn't find it (or downloads are blocked), point kymo at it instead: `KYMO_CHROMIUM=/path/to/chrome`.
 2. **Get the app running where kymo can reach it.**
    - On the user's own computer (Claude Code): find or start the dev server and note its URL, for example `http://localhost:5173`.
    - In a cloud workspace (the Claude app): kymo cannot reach a dev server on the user's computer. Get the app's code into the workspace (clone its repo, asking for it if needed), install its dependencies, start its dev server in the background, and audit that local URL. A deployed URL also works when the workspace can reach it, but then you can measure and point, not fix and verify.

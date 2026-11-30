@@ -55,8 +55,9 @@ Usage
                                Presets (desktop, laptop, tablet, mobile) or WIDTHxHEIGHT
       --concurrency <n>        Pages driven at once (default: half the cores, at most 4)
       --trace <file>           Replay a saved trace instead of discovering controls
-      --only <a,b>             With --trace: replay only matching interactions (group, #id, key,
-                               or position in the trace), or @app for app-wide rules only.
+      --only <a,b>             Replay only matching interactions (group, #id, key, or position in
+                               the trace), or @app for app-wide rules only. Uses --trace, or the
+                               trace the last full audit saved.
                                Saves to runs/<name>.json/.html.
       --out <dir>              Output folder (default .kymo)
       --save-as <name>         Also save the run as <out>/runs/<name>.json
@@ -164,11 +165,13 @@ async function main() {
 
   if (cmd === "audit") {
     const config = configFrom(args);
-    const tracePath = str(args.trace);
-    let trace = tracePath ? (JSON.parse(readFileSync(tracePath, "utf8")) as Interaction[]) : undefined;
     const only = str(args.only)?.split(",").map((s) => s.trim()).filter(Boolean);
+    // --only without --trace replays the trace the last full audit saved, when there is one
+    const savedTrace = join(config.outDir, "trace.json");
+    const tracePath = str(args.trace) ?? (only?.length && existsSync(savedTrace) ? savedTrace : undefined);
+    let trace = tracePath ? (JSON.parse(readFileSync(tracePath, "utf8")) as Interaction[]) : undefined;
     if (only?.length) {
-      if (!trace) throw new Error("--only needs --trace (filter a saved trace to the interactions you touched)");
+      if (!trace) throw new Error("--only needs a trace: run a full audit first, or pass --trace <file>");
       const appOnly = only.includes("@app");
       const rest = only.filter((o) => o !== "@app");
       trace = trace.filter((i, n) => rest.some((o) => matchesOnly(i, o, n)));

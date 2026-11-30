@@ -120,14 +120,11 @@ code { font-size: 0.82em; background: var(--code-bg); padding: 2px 6px; border-r
 /* hero */
 .hero { padding-block: clamp(36px, 7vw, 88px) clamp(40px, 6vw, 72px); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-.version { list-style: none; padding: 0; margin: 0 0 22px; display: flex; gap: 8px; flex-wrap: wrap; font: 500 12.5px/1 var(--mono); font-stretch: 92%; color: var(--muted); }
-.version li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.version .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
 h1 {
   font: 800 clamp(52px, 8.4vw, 104px)/0.92 var(--display); font-variation-settings: "opsz" 96;
   letter-spacing: -0.04em; margin: 0; text-wrap: balance;
 }
-.lede { font-size: clamp(18px, 1.9vw, 21px); line-height: 1.5; color: var(--muted); margin: 22px 0 30px; max-width: 34em; text-wrap: pretty; }
+.lede { font-size: clamp(18px, 1.9vw, 21px); line-height: 1.5; color: var(--muted); margin: 24px 0 30px; max-width: 26em; text-wrap: balance; }
 .lede strong { color: var(--ink); font-weight: 600; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 
@@ -170,14 +167,15 @@ h1 {
 .demo .snappy:hover { border-color: var(--cobalt); }
 .demo .snappy:active { transform: scale(0.97); background: color-mix(in srgb, var(--cobalt) 12%, var(--paper)); }
 .demo button.done { border-color: var(--cobalt); }
-.rec-read { margin: 0; font: 500 13px/1.5 var(--mono); font-stretch: 92%; color: var(--muted); min-height: 3em; }
+.rec-read { margin: 0; font: 500 13px/1.5 var(--mono); font-stretch: 92%; color: var(--muted); min-height: 1.5em; text-wrap: balance; }
 .rec-read b { color: var(--ink); font-weight: 600; }
 .rec-read .late { color: var(--red); }
 
 /* sections */
 section.block { padding-block: clamp(56px, 8vw, 104px); border-top: 1px solid var(--line); }
-h2 { font: 780 clamp(34px, 4.6vw, 56px)/1 var(--display); font-variation-settings: "opsz" 72; letter-spacing: -0.035em; margin: 0 0 16px; max-width: 18em; text-wrap: balance; }
-.section-lede { color: var(--muted); font-size: 19px; max-width: 40em; margin: 0 0 40px; text-wrap: pretty; }
+p, li { text-wrap: pretty; }
+h2 { font: 780 clamp(34px, 4.6vw, 56px)/1 var(--display); font-variation-settings: "opsz" 72; letter-spacing: -0.035em; margin: 0 0 36px; max-width: 18em; text-wrap: balance; }
+.section-lede { color: var(--muted); font-size: 19px; max-width: 40em; margin: -14px 0 36px; text-wrap: balance; }
 h3 { font: 700 21px/1.2 var(--display); letter-spacing: -0.02em; margin: 0; }
 
 /* specimens */
@@ -216,7 +214,7 @@ h3 { font: 700 21px/1.2 var(--display); letter-spacing: -0.02em; margin: 0; }
 }
 .ab button:active { transform: scale(0.97); }
 .ab .after { border-color: var(--cobalt); color: var(--cobalt-ink); }
-.verdict { margin: 0; font: 500 12.5px/1.55 var(--mono); font-stretch: 92%; color: var(--muted); min-height: 4.65em; }
+.verdict { margin: 0; font: 500 12.5px/1.55 var(--mono); font-stretch: 92%; color: var(--muted); min-height: 3.1em; text-wrap: balance; }
 .verdict .bad { color: var(--red); }
 .verdict .good { color: var(--green); }
 
@@ -225,17 +223,17 @@ h3 { font: 700 21px/1.2 var(--display); letter-spacing: -0.02em; margin: 0; }
 .loop li { list-style: none; padding: 22px 20px 24px; border-left: 1px solid var(--line); display: grid; gap: 10px; align-content: start; min-width: 0; }
 .loop li:first-child { border-left: 0; }
 .loop .n { font: 600 12px/1 var(--mono); color: var(--muted); }
-.loop p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+.loop p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; text-wrap: balance; }
 .loop .who { font: 500 11.5px/1 var(--mono); font-stretch: 92%; color: var(--cobalt-ink); }
-.loop-note { color: var(--muted); font-size: 16px; margin: 18px 0 0; max-width: 46em; }
 
 /* report preview */
 .report-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
 .report-card .main { padding: 24px 26px; display: grid; gap: 12px; min-width: 0; }
-.report-card .side { padding: 24px 22px; border-left: 1px solid var(--line); background: var(--paper); display: grid; gap: 14px; align-content: start; min-width: 0; }
+.report-card .side { padding: 24px 22px; border-left: 1px solid var(--line); background: var(--paper); display: grid; gap: 22px; align-content: space-between; min-width: 0; }
+.report-card .side > div { display: grid; gap: 10px; }
 .kick { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 .kick .sev { color: var(--amber); font-weight: 700; }
-.report-card .msg { margin: 0; font-size: 18px; }
+.report-card .msg { margin: 0; font-size: 18px; text-wrap: balance; }
 .trace-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 6px; background: var(--paper); overflow-x: auto; }
 .trace-box svg { display: block; width: 100%; min-width: 520px; height: auto; }
 .kymo-trace .g { stroke: var(--grid); stroke-width: 1; fill: none; } .kymo-trace .G { stroke: var(--line); stroke-width: 1; fill: none; }
@@ -249,34 +247,24 @@ h3 { font: 700 21px/1.2 var(--display); letter-spacing: -0.02em; margin: 0; }
 .src { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
 .src li { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
 .src li span { color: var(--muted); }
-.fix { margin: 0; padding-left: 14px; border-left: 3px solid var(--cobalt); font-size: 16px; }
+.fix { margin: 0; padding-left: 14px; border-left: 3px solid var(--cobalt); font-size: 16px; text-wrap: balance; }
 .side h3 { font-size: 16px; }
-.side p { margin: 0; color: var(--muted); font-size: 15px; }
 .cmd { display: grid; gap: 6px; }
-.cmd code { display: block; padding: 8px 10px; font-size: 11.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd code { display: block; padding: 8px 10px; font-size: 11.5px; white-space: pre-wrap; overflow-wrap: break-word; text-wrap: balance; }
 
 /* rules */
-.rule-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 26px 40px; }
+.legend { display: flex; gap: 20px; flex-wrap: wrap; margin: -14px 0 36px; font: 500 13px var(--mono); font-stretch: 92%; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; }
+.rule-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.rule-col { display: grid; gap: 30px; align-content: start; }
 .rule-group h3 { font-size: 15px; font-family: var(--mono); font-stretch: 92%; font-weight: 600; color: var(--muted); letter-spacing: 0; margin: 0 0 6px; }
 .rule-group ul { list-style: none; margin: 0; padding: 0; }
-.rule-group li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rule-group li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .rule-group li code { background: none; padding: 0; color: var(--cobalt-ink); font-size: 12.5px; }
 .rule-group li span { font-size: 16px; }
-.rule-group li em { font-style: normal; font: 500 11.5px var(--mono); font-stretch: 92%; color: var(--muted); white-space: nowrap; }
 .sev-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
 .sev-dot.error { background: var(--red); } .sev-dot.warning { background: var(--amber); } .sev-dot.suggestion { border: 1.5px solid var(--muted); }
 
-/* proof */
-.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.stat { padding: 22px 22px 24px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); display: grid; gap: 8px; align-content: start; }
-.stat b { font: 800 clamp(40px, 5vw, 60px)/1 var(--display); letter-spacing: -0.04em; }
-.stat p { margin: 0; color: var(--muted); font-size: 16px; }
-.dogfood { margin-top: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 24px 26px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 22px; align-items: start; }
-.dogfood svg { width: 96px; height: 96px; }
-.dogfood h3 { margin-bottom: 8px; }
-.dogfood p { margin: 0 0 12px; color: var(--muted); }
-.dogfood ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
-.dogfood li { padding-left: 4px; }
 
 /* install */
 .install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -301,9 +289,9 @@ footer nav { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
 footer a { color: var(--muted); }
 
 @media (max-width: 980px) {
+  .rule-groups { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  .specimens, .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .loop { grid-template-columns: minmax(0, 1fr); }
+  .specimens,   .loop { grid-template-columns: minmax(0, 1fr); }
   .loop li { border-left: 0; border-top: 1px solid var(--line); }
   .loop li:first-child { border-top: 0; }
   .report-card { grid-template-columns: minmax(0, 1fr); }
@@ -312,13 +300,10 @@ footer a { color: var(--muted); }
 }
 @media (max-width: 720px) {
   .nav nav a:not(.keep) { display: none; }
-  .specimens, .proof { grid-template-columns: minmax(0, 1fr); }
-  .demo { gap: 8px; }
+  .specimens,   .demo { gap: 8px; }
   .demo button { padding: 10px; }
   .demo button small { font-size: 10.5px; }
-  .dogfood { grid-template-columns: minmax(0, 1fr); }
-  .rule-group li { grid-template-columns: 70px minmax(0, 1fr); }
-  .rule-group li em { grid-column: 2; }
+    .rule-group li { grid-template-columns: 70px minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
@@ -340,9 +325,7 @@ footer a { color: var(--muted); }
 /* the headline sits in clipped lines so each can rise into place */
 h1 .line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 h1 .line > span { display: block; }
-.version li:nth-child(2) { --i: 1; } .version li:nth-child(3) { --i: 2; }
 @media (prefers-reduced-motion: no-preference) {
-  .version li { animation: arrive 380ms var(--ease-expo) both; animation-delay: calc(var(--i, 0) * 50ms); }
   h1 .line > span { animation: lineup 480ms var(--ease-expo) 60ms both; }
   h1 .line + .line > span { animation-delay: 130ms; }
   .lede { animation: arrive 440ms var(--ease-expo) 200ms both; }
@@ -376,14 +359,14 @@ h1 .line > span { display: block; }
 .loop.pre-line::before { transform: scaleX(0); }
 .loop .n { color: var(--cobalt-ink); transition: color var(--t-md) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--step, 60ms) + 120ms); }
 .loop li.pre .n { color: var(--muted); }
-.num { display: inline-block; text-align: right; }
 
 /* small answers to the pointer */
 .specimen { transition: border-color var(--t-md) var(--ease-out); }
 .specimen:hover { border-color: color-mix(in srgb, var(--cobalt) 40%, var(--line)); }
-.rule-group li { margin-inline: -8px; padding-inline: 8px; border-radius: 6px; transition: background-color var(--t-sm) var(--ease-out); }
-.rule-group li:hover { background: var(--sunk); }
-
+.stage .notice { text-wrap: balance; }
+/* a flag and its value never split across lines */
+.cmd code span { white-space: nowrap; }
+.rule-group li span { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -393,8 +376,8 @@ h1 .line > span { display: block; }
   <div class="wrap">
     <a class="brand" href="#top" aria-label="kymo home"><svg class="mark" id="navpet" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true"><path class="body" fill="var(--cobalt)" d="M12 4h40v4h-40zM8 8h48v4h-48zM4 12h56v4h-56zM4 16h12v4h-12zM24 16h16v4h-16zM48 16h12v4h-12zM4 20h12v4h-12zM24 20h16v4h-16zM48 20h12v4h-12zM4 24h12v4h-12zM24 24h16v4h-16zM48 24h12v4h-12zM4 28h56v4h-56zM4 32h56v4h-56zM4 36h24v4h-24zM32 36h28v4h-28zM4 40h4v4h-4zM28 40h4v4h-4zM36 40h8v4h-8zM56 40h4v4h-4zM4 44h32v4h-32zM40 44h4v4h-4zM48 44h12v4h-12zM4 48h36v4h-36zM44 48h16v4h-16zM8 52h48v4h-48zM12 56h8v4h-8zM44 56h8v4h-8zM12 60h8v4h-8zM44 60h8v4h-8z"/><path class="face" fill="#FFFFFF" d="M16 16h8v4h-8zM40 16h8v4h-8zM16 20h8v4h-8zM40 20h8v4h-8zM16 24h8v4h-8zM40 24h8v4h-8zM28 36h4v4h-4zM8 40h20v4h-20zM32 40h4v4h-4zM44 40h12v4h-12zM36 44h4v4h-4zM44 44h4v4h-4zM40 48h4v4h-4z"/></svg>kymo</a>
     <nav aria-label="Sections">
-      <a href="#catches">What it catches</a>
-      <a href="#loop">How it works</a>
+      <a href="#catches">Demos</a>
+      <a href="#loop">Workflow</a>
       <a href="#rules">Rules</a>
       <a class="keep" href="#install">Install</a>
     </nav>
@@ -407,9 +390,8 @@ h1 .line > span { display: block; }
   <section class="hero" id="top">
     <div class="wrap">
       <div class="hero-copy">
-        <ul class="version" aria-label="About this release"><li><span class="dot" aria-hidden="true"></span>v0.3.0</li><li>MIT license</li><li>A Claude Code skill</li></ul>
         <h1><span class="line"><span>Polish you</span></span> <span class="line"><span>can prove.</span></span></h1>
-        <p class="lede">kymo opens your web app in a real browser and uses it the way a person would. It times every press, watches every frame, and points each slow or jumpy moment at the line of code behind it. <strong>Claude makes the fix. kymo measures again and keeps it only if it helped.</strong></p>
+        <p class="lede">kymo uses your app like a person and finds every slow or jumpy moment. <strong>Claude fixes it. kymo proves it helped.</strong></p>
         <div class="cta">
           <a class="btn primary" href="#install">Install kymo<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn" href="https://github.com/shourya0mehta/kymo">Read the code</a>
@@ -419,60 +401,60 @@ h1 .line > span { display: block; }
       <div class="recorder" aria-labelledby="rec-title">
         <div class="rec-head">
           <svg class="pet" id="pet" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="kymo, the mascot"><path class="body" fill="var(--cobalt)" d="M12 4h40v4h-40zM8 8h48v4h-48zM4 12h56v4h-56zM4 16h12v4h-12zM24 16h16v4h-16zM48 16h12v4h-12zM4 20h12v4h-12zM24 20h16v4h-16zM48 20h12v4h-12zM4 24h12v4h-12zM24 24h16v4h-16zM48 24h12v4h-12zM4 28h56v4h-56zM4 32h56v4h-56zM4 36h24v4h-24zM32 36h28v4h-28zM4 40h4v4h-4zM28 40h4v4h-4zM36 40h8v4h-8zM56 40h4v4h-4zM4 44h32v4h-32zM40 44h4v4h-4zM48 44h12v4h-12zM4 48h36v4h-36zM44 48h16v4h-16zM8 52h48v4h-48zM12 56h8v4h-8zM44 56h8v4h-8zM12 60h8v4h-8zM44 60h8v4h-8z"/><path class="face" fill="#FFFFFF" d="M16 16h8v4h-8zM40 16h8v4h-8zM16 20h8v4h-8zM40 20h8v4h-8zM16 24h8v4h-8zM40 24h8v4h-8zM28 36h4v4h-4zM8 40h20v4h-20zM32 40h4v4h-4zM44 40h12v4h-12zM36 44h4v4h-4zM44 44h4v4h-4zM40 48h4v4h-4z"/></svg>
-          <div class="rec-title"><b id="rec-title">The recorder</b><span>Press a button. kymo times it from your press to the first frame that shows a change.</span></div>
+          <div class="rec-title"><b id="rec-title">The recorder</b><span>Press a button. kymo times it.</span></div>
           <span class="rec-live"><i aria-hidden="true"></i>recording</span>
         </div>
         <svg class="strip" id="strip" viewBox="0 0 640 156" role="img" aria-label="A strip chart of how long each press took to show a change"></svg>
         <div class="demo">
-          <button type="button" class="snappy" id="d-snappy">Snappy<small>answers in one frame</small></button>
-          <button type="button" id="d-laggy" data-kymo-ignore>Laggy<small>waits 450 ms</small></button>
-          <button type="button" id="d-frozen" data-kymo-ignore>Frozen<small>blocks for 280 ms</small></button>
+          <button type="button" class="snappy" id="d-snappy">Snappy<small>1 frame</small></button>
+          <button type="button" id="d-laggy" data-kymo-ignore>Laggy<small>450 ms</small></button>
+          <button type="button" id="d-frozen" data-kymo-ignore>Frozen<small>280 ms</small></button>
         </div>
-        <p class="rec-read" id="rec-read" aria-live="polite">The first pulses are real measurements from the jank zoo. Yours join them as you press.</p>
+        <p class="rec-read" id="rec-read" aria-live="polite">Real pulses from the jank zoo. Press to add yours.</p>
       </div>
     </div>
   </section>
 
   <section class="block" id="catches">
     <div class="wrap">
-      <h2>It catches what reading the code misses.</h2>
-      <p class="section-lede">Each pair is a real kymo rule. Press Before to feel the problem and After to feel the fix. kymo flags the Before version on its own and stays quiet about the After.</p>
+      <h2>Demos</h2>
+      <p class="section-lede">Press Before to feel the problem, After to feel the fix.</p>
       <div class="specimens" data-enter="stagger">
         <article class="specimen" data-spec="teleport">
           <header><span class="rule-id">MOT-09</span><h3>Teleport</h3></header>
           <div class="stage"><div class="slab"></div></div>
           <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">A panel that moves should travel, so the eye can follow it.</p>
+          <p class="verdict" aria-live="polite">Movement should glide, not jump.</p>
         </article>
         <article class="specimen" data-spec="pop">
           <header><span class="rule-id">MOT-09</span><h3>Pop-in</h3></header>
           <div class="stage"><p class="placeholder">The toast lands here.</p></div>
           <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">New surfaces should arrive, not appear from nowhere.</p>
+          <p class="verdict" aria-live="polite">New things should arrive, not appear.</p>
         </article>
         <article class="specimen" data-spec="vanish">
           <header><span class="rule-id">MOT-10</span><h3>Blink-out</h3></header>
           <div class="stage"><div class="notice">Your trial ends in 3 days. Add a card to keep this workspace.</div></div>
           <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">Things that leave should exit, shorter than they entered.</p>
+          <p class="verdict" aria-live="polite">Leaving things should exit, quickly.</p>
         </article>
         <article class="specimen" data-spec="hover">
           <header><span class="rule-id">STAB-02</span><h3>Hover reflow</h3></header>
           <div class="stage"><div class="pair"><span>Follow</span><span>Message</span></div></div>
           <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">Pointing at a control should never move its neighbours.</p>
+          <p class="verdict" aria-live="polite">Hover should never move neighbours.</p>
         </article>
         <article class="specimen" data-spec="wait">
           <header><span class="rule-id">WAIT-01</span><h3>Silent wait</h3></header>
           <div class="stage"><div class="saving">Save profile</div></div>
           <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">A slow request should say it is working, right away.</p>
+          <p class="verdict" aria-live="polite">Slow saves should say so right away.</p>
         </article>
         <article class="specimen" data-spec="focus">
           <header><span class="rule-id">CRAFT-02</span><h3>Invisible focus</h3></header>
           <div class="stage"><button type="button" class="focus-target no-ring" tabindex="-1" data-kymo-ignore>Archive</button><button type="button" class="focus-target ring" tabindex="-1" hidden>Archive</button></div>
           <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">Keyboard users need to see where focus is.</p>
+          <p class="verdict" aria-live="polite">Keyboard focus should always show.</p>
         </article>
       </div>
     </div>
@@ -480,23 +462,20 @@ h1 .line > span { display: block; }
 
   <section class="block" id="loop">
     <div class="wrap">
-      <h2>Measure, fix, verify, keep.</h2>
-      <p class="section-lede">Claude does the part a measurement can't: writing the change. Everything else is measured, before and after.</p>
+      <h2>Workflow</h2>
       <ol class="loop" data-enter="loop">
-        <li><span class="n">1</span><h3>Measure</h3><p>kymo finds every control, field and route, then presses, types, tabs, hovers and scrolls through them in Chromium, on desktop and a phone.</p><span class="who">kymo</span></li>
-        <li><span class="n">2</span><h3>Point</h3><p>Each finding names the CSS rule, event handler or script behind it, with a timeline of what happened.</p><span class="who">kymo</span></li>
-        <li><span class="n">3</span><h3>Fix</h3><p>Claude makes the smallest change the rule asks for, on a branch, one finding at a time.</p><span class="who">Claude</span></li>
-        <li><span class="n">4</span><h3>Verify</h3><p>kymo replays exactly the same interactions. Anything new, or anything slower, counts against the fix.</p><span class="who">kymo</span></li>
-        <li><span class="n">5</span><h3>Keep or revert</h3><p>A fix that resolves its finding and breaks nothing is committed. Anything else is rolled back.</p><span class="who">kymo and git</span></li>
+        <li><span class="n">1</span><h3>Measure</h3><p>Uses every screen like a person would.</p><span class="who">kymo</span></li>
+        <li><span class="n">2</span><h3>Point</h3><p>Names the line of code behind each problem.</p><span class="who">kymo</span></li>
+        <li><span class="n">3</span><h3>Fix</h3><p>Claude makes the smallest fix.</p><span class="who">Claude</span></li>
+        <li><span class="n">4</span><h3>Verify</h3><p>Replays the same steps and compares.</p><span class="who">kymo</span></li>
+        <li><span class="n">5</span><h3>Keep or revert</h3><p>Kept only if it helped and broke nothing.</p><span class="who">kymo and git</span></li>
       </ol>
-      <p class="loop-note">The loop has its own test in the repo. A quick fix for a teleporting panel, <code>transition: left</code>, removes the jump but animates a layout property, so it is reverted. The transform version is kept.</p>
     </div>
   </section>
 
   <section class="block" id="report">
     <div class="wrap">
-      <h2>Every finding points at a line.</h2>
-      <p class="section-lede">The report shows what happened over time, where to look, and how to check the fix. This finding is real, from the jank zoo.</p>
+      <h2>Report</h2>
       <div class="report-card" data-enter="report">
         <div class="main">
           <p class="kick"><span class="sev">Warning</span><code>FEEL-01</code><span>slow-ack, on /</span></p>
@@ -507,15 +486,9 @@ h1 .line > span { display: block; }
           <p class="fix">Acknowledge the click in the next frame: a pressed style on :active, an optimistic update, or a pending state that appears immediately. Keep the slow work, but stop making the user wait to see that the click landed.</p>
         </div>
         <div class="side">
-          <h3>Replay it</h3>
-          <p>Only the interactions you touched, so checking a fix takes seconds.</p>
-          <div class="cmd"><code>kymo audit --trace .kymo/trace.json --only slow-ack</code></div>
-          <h3>Keep or revert</h3>
-          <p>Exit 0 keeps the fix. Exit 3 means put it back.</p>
-          <div class="cmd"><code>kymo verify --before before.json --after after.json --target FEEL-01-5c130</code></div>
-          <h3>Not a fix?</h3>
-          <p>For a new feature or a redesign, check that nothing got worse instead.</p>
-          <div class="cmd"><code>kymo verify --before before.json --after after.json --change</code></div>
+          <div><h3>Replay</h3><div class="cmd"><code>kymo audit <span>--only slow-ack</span></code></div></div>
+          <div><h3>Verify a fix</h3><div class="cmd"><code>kymo verify <span>--before a.json</span> <span>--after b.json</span> <span>--target FEEL-01-5c130</span></code></div></div>
+          <div><h3>Check a change</h3><div class="cmd"><code>kymo verify <span>--before a.json</span> <span>--after b.json</span> <span>--change</span></code></div></div>
         </div>
       </div>
     </div>
@@ -523,65 +496,39 @@ h1 .line > span { display: block; }
 
   <section class="block" id="rules">
     <div class="wrap">
-      <h2>22 rules, each with a source.</h2>
-      <p class="section-lede">Severity follows the evidence. Standards and studies can raise errors and warnings. Taste only ever suggests.</p>
-      <div class="rule-groups"><div class="rule-group"><h3>Feedback and waiting</h3><ul><li><code>FEEL-01</code><span><i class="sev-dot warning" aria-label="warning"></i>Slow feedback after a click</span><em>Study</em></li><li><code>FEEL-03</code><span><i class="sev-dot warning" aria-label="warning"></i>Dead click</span><em>Practitioner</em></li><li><code>FEEL-04</code><span><i class="sev-dot warning" aria-label="warning"></i>Long frame blocks the page</span><em>Standard</em></li><li><code>FEEL-05</code><span><i class="sev-dot warning" aria-label="warning"></i>Typing lags</span><em>Study</em></li><li><code>WAIT-01</code><span><i class="sev-dot warning" aria-label="warning"></i>No pending state on a slow request</span><em>Practitioner + Study</em></li><li><code>CRAFT-07</code><span><i class="sev-dot warning" aria-label="warning"></i>Failure is silent or blank</span><em>Standard (AA) + Practitioner</em></li></ul></div><div class="rule-group"><h3>Motion</h3><ul><li><code>MOT-01</code><span><i class="sev-dot warning" aria-label="warning"></i>Animation runs too long</span><em>Standard + Practitioner</em></li><li><code>MOT-03</code><span><i class="sev-dot warning" aria-label="warning"></i>Easing does not fit the motion</span><em>Study + Standard</em></li><li><code>MOT-06</code><span><i class="sev-dot warning" aria-label="warning"></i>Movement ignores reduced motion</span><em>Standard</em></li><li><code>MOT-08</code><span><i class="sev-dot warning" aria-label="warning"></i>Animating layout properties</span><em>Standard</em></li><li><code>MOT-09</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Teleport or pop with no transition</span><em>Study (design paper) + proposal</em></li><li><code>MOT-10</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Disappears with no exit</span><em>Standard + Practitioner</em></li><li><code>VIS-08</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Motion token sprawl</span><em>Practitioner</em></li></ul></div><div class="rule-group"><h3>Layout, focus and input</h3><ul><li><code>STAB-01</code><span><i class="sev-dot warning" aria-label="warning"></i>Layout shifts while loading or scrolling</span><em>Standard</em></li><li><code>STAB-02</code><span><i class="sev-dot warning" aria-label="warning"></i>Hover shifts the layout</span><em>Standard + Practitioner</em></li><li><code>CRAFT-02</code><span><i class="sev-dot error" aria-label="error"></i>Focus is invisible or hidden</span><em>Standard</em></li><li><code>CRAFT-03</code><span><i class="sev-dot error" aria-label="error"></i>Dialog breaks keyboard focus</span><em>Standard</em></li><li><code>CRAFT-04</code><span><i class="sev-dot error" aria-label="error"></i>Target too small and crowded</span><em>Standard</em></li><li><code>CRAFT-05</code><span><i class="sev-dot error" aria-label="error"></i>Hover content cannot be reached or dismissed</span><em>Standard</em></li><li><code>CRAFT-08</code><span><i class="sev-dot warning" aria-label="warning"></i>Validation complains too early</span><em>Study</em></li><li><code>CRAFT-09</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Touch target under 44 px</span><em>Standard</em></li></ul></div><div class="rule-group"><h3>Look</h3><ul><li><code>AI-01</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Reads as a template</span><em>Practitioner</em></li></ul></div></div>
-    </div>
-  </section>
-
-  <section class="block" id="proof">
-    <div class="wrap">
-      <h2>Tested on planted jank. Then on this page.</h2>
-      <p class="section-lede">The numbers come from runs you can repeat with <code>kymo eval</code> and from the write-up of two real sites in the repo.</p>
-      <div class="proof" data-enter="stagger">
-        <div class="stat"><b><span class="num" data-from="0" data-to="31">31</span> of 31</b><p>planted problems found in the jank zoo, with no false alarms on its 13 clean twins.</p></div>
-        <div class="stat"><b><span class="num" data-from="0" data-to="9">9</span> of 15</b><p>findings on a real app, Fallow, confirmed line by line in its source. The rest are listed with why.</p></div>
-        <div class="stat"><b>5 to <span class="num" data-from="5" data-to="0">0</span></b><p>findings on this page before launch. Three were the page&#39;s, two were kymo&#39;s own. All fixed and checked with kymo verify.</p></div>
-      </div>
-      <div class="dogfood" data-enter="dogfood">
-        <svg class="mark" id="dogpet" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true"><path class="body" fill="var(--cobalt)" d="M12 4h40v4h-40zM8 8h48v4h-48zM4 12h56v4h-56zM4 16h12v4h-12zM24 16h16v4h-16zM48 16h12v4h-12zM4 20h12v4h-12zM24 20h16v4h-16zM48 20h12v4h-12zM4 24h12v4h-12zM24 24h16v4h-16zM48 24h12v4h-12zM4 28h56v4h-56zM4 32h56v4h-56zM4 36h56v4h-56zM4 40h4v4h-4zM16 40h32v4h-32zM56 40h4v4h-4zM4 44h12v4h-12zM20 44h24v4h-24zM48 44h12v4h-12zM4 48h16v4h-16zM44 48h16v4h-16zM8 52h48v4h-48zM12 56h8v4h-8zM44 56h8v4h-8zM12 60h8v4h-8zM44 60h8v4h-8z"/><path class="face" fill="#FFFFFF" d="M16 16h8v4h-8zM40 16h8v4h-8zM16 20h8v4h-8zM40 20h8v4h-8zM16 24h8v4h-8zM40 24h8v4h-8zM8 40h8v4h-8zM48 40h8v4h-8zM16 44h4v4h-4zM44 44h4v4h-4zM20 48h24v4h-24z"/></svg>
-        <div>
-          <h3>We ran kymo on this page before shipping it</h3>
-          <p>Desktop and phone, 35 interactions, about two minutes. kymo verify kept every fix: 3 resolved, nothing new, nothing slower. Then came a motion pass: 61 scroll entrances per viewport, all under 500 ms and decelerating, and kymo verify --change found no regressions across all 33 interactions.</p>
-          <ul><li>Dead click (FEEL-03). The Archive button in the focus demo did nothing when pressed. It now answers with &quot;Archived&quot;.</li><li>Teleport (MOT-09). The Copy button jumped 25 px sideways when its label grew to &quot;Selected&quot;. It now has a fixed width.</li><li>Small touch targets (CRAFT-09). On a phone, six controls were under 44 px, the smallest 48 by 24. The Copy buttons and footer links now reach 44.</li><li>kymo&#39;s own mistake (FEEL-01, FEEL-03). It clicked the skip link, which sits above the page until it has focus, so no mouse can reach it. kymo now leaves off-page controls to its keyboard pass.</li></ul>
-        </div>
-      </div>
+      <h2>Rules</h2>
+      <p class="legend"><span><i class="sev-dot error"></i>Error</span><span><i class="sev-dot warning"></i>Warning</span><span><i class="sev-dot suggestion"></i>Suggestion</span></p>
+      <div class="rule-groups"><div class="rule-col"><div class="rule-group"><h3>Feedback</h3><ul><li><code>FEEL-01</code><span><i class="sev-dot warning" aria-label="warning"></i>Slow feedback after a click</span></li><li><code>FEEL-03</code><span><i class="sev-dot warning" aria-label="warning"></i>Dead click</span></li><li><code>FEEL-04</code><span><i class="sev-dot warning" aria-label="warning"></i>Long frame blocks the page</span></li><li><code>FEEL-05</code><span><i class="sev-dot warning" aria-label="warning"></i>Typing lags</span></li><li><code>WAIT-01</code><span><i class="sev-dot warning" aria-label="warning"></i>No pending state on a slow request</span></li><li><code>CRAFT-07</code><span><i class="sev-dot warning" aria-label="warning"></i>Failure is silent or blank</span></li></ul></div><div class="rule-group"><h3>Layout and look</h3><ul><li><code>STAB-01</code><span><i class="sev-dot warning" aria-label="warning"></i>Layout shifts while loading or scrolling</span></li><li><code>STAB-02</code><span><i class="sev-dot warning" aria-label="warning"></i>Hover shifts the layout</span></li><li><code>CRAFT-04</code><span><i class="sev-dot error" aria-label="error"></i>Target too small and crowded</span></li><li><code>CRAFT-09</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Touch target under 44 px</span></li><li><code>AI-01</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Reads as a template</span></li></ul></div></div><div class="rule-col"><div class="rule-group"><h3>Motion</h3><ul><li><code>MOT-01</code><span><i class="sev-dot warning" aria-label="warning"></i>Animation runs too long</span></li><li><code>MOT-03</code><span><i class="sev-dot warning" aria-label="warning"></i>Easing does not fit the motion</span></li><li><code>MOT-06</code><span><i class="sev-dot warning" aria-label="warning"></i>Movement ignores reduced motion</span></li><li><code>MOT-08</code><span><i class="sev-dot warning" aria-label="warning"></i>Animating layout properties</span></li><li><code>MOT-09</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Teleport or pop with no transition</span></li><li><code>MOT-10</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Disappears with no exit</span></li><li><code>VIS-08</code><span><i class="sev-dot suggestion" aria-label="suggestion"></i>Motion token sprawl</span></li></ul></div><div class="rule-group"><h3>Focus and input</h3><ul><li><code>CRAFT-02</code><span><i class="sev-dot error" aria-label="error"></i>Focus is invisible or hidden</span></li><li><code>CRAFT-03</code><span><i class="sev-dot error" aria-label="error"></i>Dialog breaks keyboard focus</span></li><li><code>CRAFT-05</code><span><i class="sev-dot error" aria-label="error"></i>Hover content cannot be reached or dismissed</span></li><li><code>CRAFT-08</code><span><i class="sev-dot warning" aria-label="warning"></i>Validation complains too early</span></li></ul></div></div></div>
     </div>
   </section>
 
   <section class="block" id="install">
     <div class="wrap">
-      <h2>Two minutes to the first report.</h2>
-      <p class="section-lede">kymo runs on Node 20 or newer with Playwright's Chromium. It is not on npm yet, so it installs from GitHub.</p>
+      <h2>Install</h2>
       <div class="install">
         <div class="step-card">
-          <h3>Run it on your app</h3>
-          <p>Start your dev server, then point kymo at it.</p>
-          <div class="codeblock"><div class="bar"><span>terminal</span><button type="button" class="copy" data-copy="run">Copy</button></div><pre id="run"><span class="c"># once</span>
-git clone https://github.com/shourya0mehta/kymo
+          <h3>Set up</h3>
+          <div class="codeblock"><div class="bar"><span>terminal</span><button type="button" class="copy" data-copy="setup">Copy</button></div><pre id="setup">git clone https://github.com/shourya0mehta/kymo
 cd kymo &amp;&amp; npm install
-npx playwright install chromium
-
-<span class="c"># every time</span>
-node dist/cli.js audit http://localhost:5173 \
-  --viewports desktop,mobile
+npx playwright install chromium</pre></div>
+        </div>
+        <div class="step-card">
+          <h3>Audit</h3>
+          <div class="codeblock"><div class="bar"><span>terminal</span><button type="button" class="copy" data-copy="run">Copy</button></div><pre id="run">node dist/cli.js audit \
+  http://localhost:5173
 open .kymo/report.html</pre></div>
         </div>
         <div class="step-card">
-          <h3>Hand it to Claude</h3>
-          <p>The skill walks Claude through the loop: baseline, one fix at a time, verify, commit or revert.</p>
+          <h3>Use with Claude</h3>
           <div class="codeblock"><div class="bar"><span>terminal</span><button type="button" class="copy" data-copy="skill">Copy</button></div><pre id="skill">cp -r skills/kymo ~/.claude/skills/
-
 <span class="c"># then, in Claude Code</span>
-Polish my app with kymo.</pre></div>
+/kymo</pre></div>
         </div>
-        <div class="step-card" style="grid-column: 1 / -1">
+        <div class="step-card">
           <h3>Gate pull requests</h3>
-          <p>Fails only on findings your saved baseline doesn't already have, and annotates the lines in the diff.</p>
           <div class="codeblock"><div class="bar"><span>.github/workflows/feel.yml</span><button type="button" class="copy" data-copy="ci">Copy</button></div><pre id="ci">- uses: shourya0mehta/kymo@main
   with:
-    url: http://localhost:4173
-    viewports: desktop,mobile</pre></div>
+    url: http://localhost:4173</pre></div>
         </div>
       </div>
     </div>
@@ -591,10 +538,9 @@ Polish my app with kymo.</pre></div>
 <footer>
   <div class="wrap">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true" ><path d="M12 4h40v4h-40zM8 8h48v4h-48zM4 12h56v4h-56zM4 16h12v4h-12zM24 16h16v4h-16zM48 16h12v4h-12zM4 20h12v4h-12zM24 20h16v4h-16zM48 20h12v4h-12zM4 24h12v4h-12zM24 24h16v4h-16zM48 24h12v4h-12zM4 28h56v4h-56zM4 32h56v4h-56zM4 36h56v4h-56zM4 40h4v4h-4zM16 40h32v4h-32zM56 40h4v4h-4zM4 44h12v4h-12zM20 44h24v4h-24zM48 44h12v4h-12zM4 48h16v4h-16zM44 48h16v4h-16zM8 52h48v4h-48zM12 56h8v4h-8zM44 56h8v4h-8zM12 60h8v4h-8zM44 60h8v4h-8z" fill="#2E46F0"/><path d="M16 16h8v4h-8zM40 16h8v4h-8zM16 20h8v4h-8zM40 20h8v4h-8zM16 24h8v4h-8zM40 24h8v4h-8zM8 40h8v4h-8zM48 40h8v4h-8zM16 44h4v4h-4zM44 44h4v4h-4zM20 48h24v4h-24z" fill="#FFFFFF"/></svg>
-    <span>kymo is MIT licensed. It is named after the kymograph, the turning drum Carl Ludwig used in 1847 to draw blood pressure as a line.</span>
+    <span>kymo is MIT licensed.</span>
     <nav aria-label="Links">
       <a href="https://github.com/shourya0mehta/kymo">GitHub</a>
-      <a href="https://github.com/shourya0mehta/kymo/blob/main/docs/real-sites.md">Real-site results</a>
       <a href="https://github.com/shourya0mehta/kymo/blob/main/docs/ci.md">CI guide</a>
     </nav>
   </div>
@@ -652,7 +598,7 @@ Polish my app with kymo.</pre></div>
     return { svg, st, draw, mood(m) { st.mood = m; draw(); } };
   };
   const pet = $("#pet");
-  const hero = mascot(pet), navm = mascot($("#navpet")), dogm = mascot($("#dogpet"), "calm");
+  const hero = mascot(pet), navm = mascot($("#navpet"));
   const state = hero ? hero.st : { mood: "busy" };
   const drawPet = () => hero && hero.draw();
   let moodTimer = 0;
@@ -758,7 +704,7 @@ Polish my app with kymo.</pre></div>
     render(true);
     setMood(late ? "alarm" : "calm");
     if (!reduce.matches && pet) { pet.classList.remove("hop"); pet.getBoundingClientRect(); pet.classList.add("hop"); }
-    read.innerHTML = `<b>${label}</b>: the screen changed <span class="${late ? "late" : ""}">${Math.round(ms)} ms</span> after the ${from}. ${late ? "Over the 100 ms budget, so kymo would flag it." : "Inside the 100 ms budget."}`;
+    read.innerHTML = `<b>${label}</b> <span class="${late ? "late" : ""}">${Math.round(ms)} ms</span> after the ${from}. ${late ? "Over budget, so kymo flags it." : "Inside the budget."}`;
   };
 
   // Snappy: the pressed style is the answer, so time from the press to the next frame.
@@ -810,8 +756,8 @@ Polish my app with kymo.</pre></div>
       slab.dataset.right = right ? "1" : "";
       slab.style.transform = right ? `translateX(${dist}px)` : "";
       say(spec, fixed
-        ? `<span class="good">Passes.</span> It slides ${dist} px over 240 ms on a decelerating curve, using transform.`
-        : `<span class="bad">MOT-09</span> The panel jumped ${dist} px in a single frame, with no transition.`);
+        ? `<span class="good">Passes.</span> Slides ${dist} px in 240 ms, easing out.`
+        : `<span class="bad">MOT-09</span> Jumped ${dist} px in one frame.`);
     },
     pop(spec, fixed) {
       const stage = spec.querySelector(".stage");
@@ -820,8 +766,8 @@ Polish my app with kymo.</pre></div>
       t.textContent = "Link copied to your clipboard";
       stage.replaceChildren(t);
       say(spec, fixed
-        ? `<span class="good">Passes.</span> It rises 10 px and fades in over 180 ms.`
-        : `<span class="bad">MOT-09</span> A surface covering ${((t.offsetWidth * t.offsetHeight) / (innerWidth * innerHeight) * 100).toFixed(1)}% of the screen appeared fully formed.`);
+        ? `<span class="good">Passes.</span> Rises and fades in over 180 ms.`
+        : `<span class="bad">MOT-09</span> Appeared fully formed, ${((t.offsetWidth * t.offsetHeight) / (innerWidth * innerHeight) * 100).toFixed(1)}% of the screen.`);
     },
     vanish(spec, fixed) {
       const stage = spec.querySelector(".stage");
@@ -831,7 +777,7 @@ Polish my app with kymo.</pre></div>
         back.className = "notice";
         back.textContent = "Your trial ends in 3 days. Add a card to keep this workspace.";
         stage.replaceChildren(back);
-        say(spec, "The notice is back. Dismiss it again to compare.");
+        say(spec, "Back again. Dismiss it to compare.");
         return;
       }
       if (fixed) {
@@ -839,8 +785,8 @@ Polish my app with kymo.</pre></div>
         n.addEventListener("animationend", () => n.remove(), { once: true });
       } else n.remove();
       say(spec, fixed
-        ? `<span class="good">Passes.</span> It fades out over 160 ms on an accelerating curve, then leaves.`
-        : `<span class="bad">MOT-10</span> The notice vanished in one frame, with no exit.`);
+        ? `<span class="good">Passes.</span> Fades out in 160 ms, then leaves.`
+        : `<span class="bad">MOT-10</span> Vanished in one frame, no exit.`);
     },
     hover(spec, fixed) {
       const [a, b] = spec.querySelectorAll(".pair span");
@@ -850,22 +796,22 @@ Polish my app with kymo.</pre></div>
       const moved = Math.round(b.getBoundingClientRect().left - x0);
       setTimeout(() => a.classList.remove("bold", "tint"), 1100);
       say(spec, fixed
-        ? `<span class="good">Passes.</span> Hover changes colour, so nothing around it moves.`
-        : `<span class="bad">STAB-02</span> Hovering Follow pushed Message ${moved} px to the right.`);
+        ? `<span class="good">Passes.</span> Only the colour changes.`
+        : `<span class="bad">STAB-02</span> Hover pushed Message ${moved} px right.`);
     },
     wait(spec, fixed) {
       const s = spec.querySelector(".saving");
       clearTimeout(s._t);
       if (fixed) {
         s.innerHTML = `<span class="spin" aria-hidden="true"></span>Saving...`;
-        say(spec, `<span class="good">Passes.</span> It says Saving right away, then Saved.`);
+        say(spec, `<span class="good">Passes.</span> Says Saving at once, then Saved.`);
       } else {
         s.textContent = "Save profile";
-        say(spec, `Waiting... nothing has changed yet.`);
+        say(spec, `Waiting... nothing has changed.`);
       }
       s._t = setTimeout(() => {
         s.textContent = "Saved";
-        if (!fixed) say(spec, `<span class="bad">WAIT-01</span> For 1.2 s after the click, nothing on screen changed.`);
+        if (!fixed) say(spec, `<span class="bad">WAIT-01</span> Nothing changed for 1.2 s.`);
         s._t = setTimeout(() => { s.textContent = "Save profile"; }, 1400);
       }, 1200);
     },
@@ -875,8 +821,8 @@ Polish my app with kymo.</pre></div>
       ringed.hidden = !fixed;
       (fixed ? ringed : bare).focus({ focusVisible: true });
       say(spec, fixed
-        ? `<span class="good">Passes.</span> A 2 px ring shows where focus is.`
-        : `<span class="bad">CRAFT-02</span> The button has keyboard focus and looks exactly the same.`);
+        ? `<span class="good">Passes.</span> A 2 px ring shows focus.`
+        : `<span class="bad">CRAFT-02</span> Focused, but looks the same.`);
     },
   };
   // the Archive buttons answer a press too; a demo button that does nothing is a dead click
@@ -975,7 +921,7 @@ Polish my app with kymo.</pre></div>
   addEventListener("load", buildTrace);
 
   // ---------- which section you are reading: the nav link underlines and the nav mascot reacts ----------
-  const moods = { top: "busy", catches: "alarm", loop: "busy", report: "busy", rules: "busy", proof: "calm", install: "calm" };
+  const moods = { top: "busy", catches: "alarm", loop: "busy", report: "busy", rules: "busy", install: "calm" };
   const links = Array.from(document.querySelectorAll(".nav nav a"));
   const reading = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -1000,23 +946,6 @@ Polish my app with kymo.</pre></div>
   }
 
   // ---------- entrances, only where arrival order means something ----------
-  const count = (el, delay) => {
-    const from = Number(el.dataset.from), to = Number(el.dataset.to);
-    // hold the wider of the two widths (measured now, with the real font), so counting never nudges the words beside it
-    el.textContent = String(to);
-    const wTo = el.getBoundingClientRect().width;
-    el.textContent = String(from);
-    el.style.minWidth = `${Math.max(wTo, el.getBoundingClientRect().width).toFixed(2)}px`;
-    setTimeout(() => {
-      const t0 = performance.now(), D = 640;
-      const tick = (now) => {
-        const k = Math.min(1, (now - t0) / D);
-        el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, delay);
-  };
   const prepTrace = (box) => {
     const svg = box.querySelector(".trace-box svg");
     if (!svg) return null;
@@ -1053,17 +982,12 @@ Polish my app with kymo.</pre></div>
     const kind = box.dataset.enter;
     if (kind === "stagger") {
       arrive(Array.from(box.children), 60);
-      box.querySelectorAll(".num").forEach((n, i) => count(n, 180 + i * 60));
     } else if (kind === "loop") {
       box.classList.remove("pre-line");
       arrive(Array.from(box.children), 90);
     } else if (kind === "report") {
       arrive([box], 0);
       if (box._trace) drawTrace(box._trace, 260);
-    } else if (kind === "dogfood") {
-      arrive([box], 0);
-      // the audit found five problems; it settles once they are fixed
-      setTimeout(() => { if (dogm) dogm.mood("calm"); }, 900);
     }
   };
   const below = (el) => el.getBoundingClientRect().top > innerHeight * 0.9;
@@ -1082,8 +1006,6 @@ Polish my app with kymo.</pre></div>
       items.forEach((el) => el.classList.add("pre"));
       if (kind === "loop") box.classList.add("pre-line");
       if (kind === "report") box._trace = prepTrace(box);
-      if (kind === "dogfood" && dogm) dogm.mood("alarm");
-      box.querySelectorAll(".num").forEach((n) => { n.textContent = n.dataset.from; });
       entering.observe(box);
     }
     // printing or saving shows everything

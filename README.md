@@ -105,7 +105,7 @@ kymo needs Node 20 or newer and Playwright's Chromium. It is not on npm yet, so 
 ```bash
 git clone https://github.com/shourya0mehta/kymo && cd kymo
 npm install                      # also builds dist/
-npx playwright install chromium
+npx playwright install chromium  # or set KYMO_CHROMIUM to a Chromium you already have
 
 node dist/cli.js eval            # audit the bundled jank zoo and score it
 node dist/cli.js audit http://localhost:5173 --routes /,/settings --viewports desktop,mobile

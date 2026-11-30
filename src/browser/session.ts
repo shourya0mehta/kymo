@@ -14,7 +14,9 @@ export interface Session {
 }
 
 export async function openSession(config: Config): Promise<Session> {
-  const browser = await chromium.launch({ headless: true });
+  // KYMO_CHROMIUM points at a Chromium that is already installed, for machines where
+  // Playwright's own download is missing, mismatched or blocked.
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.KYMO_CHROMIUM || undefined });
   const inpageConfig = {
     groupAttribute: config.groupAttribute,
     jumpPx: config.thresholds.jumpPx,

@@ -1,7 +1,7 @@
 // Builds the launch page into one self-contained file: fonts, mascot, rules and a real finding inlined.
 //   npx tsx site/build.mts            -> site/index.html (GitHub Pages)
 //   npx tsx site/build.mts --body X   -> also writes the page without <html>/<head>/<body> to X
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { markSvg, mascotGrid, gridPath, PALETTE } from "../src/brand.js";
@@ -13,7 +13,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-const pkg = JSON.parse(read("package.json"));
 
 // fonts, inlined so the page renders the same everywhere and never swaps faces after first paint
 const font = (family: string, file: string, range: string) =>
@@ -36,21 +35,26 @@ const pet = (id: string, mood: "calm" | "busy" | "alarm", cls: string, label?: s
   return `<svg class="${cls}" id="${id}" viewBox="0 0 64 64" shape-rendering="crispEdges" ${a11y}><path class="body" fill="var(--cobalt)" d="${gridPath(g, "#")}"/><path class="face" fill="${PALETTE.surface}" d="${gridPath(g, "o")}"/></svg>`;
 };
 
-// the rules, grouped the way a person thinks about them
-const groups: [string, string[]][] = [
-  ["Feedback and waiting", ["FEEL-01", "FEEL-03", "FEEL-04", "FEEL-05", "WAIT-01", "CRAFT-07"]],
-  ["Motion", ["MOT-01", "MOT-03", "MOT-06", "MOT-08", "MOT-09", "MOT-10", "VIS-08"]],
-  ["Layout, focus and input", ["STAB-01", "STAB-02", "CRAFT-02", "CRAFT-03", "CRAFT-04", "CRAFT-05", "CRAFT-08", "CRAFT-09"]],
-  ["Look", ["AI-01"]],
+// the rules, in two columns of equal length so the section sits square
+const columns: [string, string[]][][] = [
+  [
+    ["Feedback", ["FEEL-01", "FEEL-03", "FEEL-04", "FEEL-05", "WAIT-01", "CRAFT-07"]],
+    ["Layout and look", ["STAB-01", "STAB-02", "CRAFT-04", "CRAFT-09", "AI-01"]],
+  ],
+  [
+    ["Motion", ["MOT-01", "MOT-03", "MOT-06", "MOT-08", "MOT-09", "MOT-10", "VIS-08"]],
+    ["Focus and input", ["CRAFT-02", "CRAFT-03", "CRAFT-05", "CRAFT-08"]],
+  ],
 ];
-const shortEvidence = (e: string) => e.replace(/\s*\(.*\)$/, "");
-const RULE_GROUPS = groups
-  .map(([name, ids]) => `<div class="rule-group"><h3>${esc(name)}</h3><ul>${ids
-    .map((id) => {
-      const r = RULES[id];
-      return `<li><code>${id}</code><span><i class="sev-dot ${r.severity}" aria-label="${r.severity}"></i>${esc(r.title)}</span><em>${esc(shortEvidence(r.evidence))}</em></li>`;
-    })
-    .join("")}</ul></div>`)
+const listed = columns.flat().flatMap(([, ids]) => ids);
+const missing = Object.keys(RULES).filter((id) => !listed.includes(id));
+if (missing.length || listed.length !== Object.keys(RULES).length) throw new Error(`site: rules not listed exactly once: ${missing.join(", ")}`);
+const RULE_GROUPS = columns
+  .map((col) => `<div class="rule-col">${col
+    .map(([name, ids]) => `<div class="rule-group"><h3>${esc(name)}</h3><ul>${ids
+      .map((id) => `<li><code>${id}</code><span><i class="sev-dot ${RULES[id].severity}" aria-label="${RULES[id].severity}"></i>${esc(RULES[id].title)}</span></li>`)
+      .join("")}</ul></div>`)
+    .join("")}</div>`)
   .join("");
 
 // a real finding and its trace, from a saved zoo run
@@ -63,30 +67,19 @@ const REPORT_SOURCES = [
   ...(finding.source.rules ?? []).slice(0, 2).map((r: { file: string; line: number; selector: string }) => `<li><code>${esc(r.file)}:${r.line}</code><span>${esc(r.selector)}</span></li>`),
 ].filter(Boolean).join("");
 
-// what kymo found on this page, filled in from the audit before launch
-const dogPath = join(here, "data", "dogfood.json");
-const dog = existsSync(dogPath) ? JSON.parse(readFileSync(dogPath, "utf8")) : { before: "?", stat: "findings on this page before launch.", summary: "Audit pending.", items: [] };
-
 const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
   if (!(k in vars)) throw new Error(`site: no value for {{${k}}}`);
   return vars[k];
 });
 const body = fill(read("site/src/page.html"), {
-  VERSION: esc(pkg.version),
   MARK_NAV: pet("navpet", "busy", "mark"),
   PET: pet("pet", "busy", "pet", "kymo, the mascot"),
   MARK_FOOT: mark("calm"),
-  MARK_DOG: pet("dogpet", "calm", "mark"),
   REPORT_MESSAGE: esc(finding.message),
   REPORT_TRACE,
   REPORT_SOURCES,
   REPORT_FIX: esc(finding.fix),
-  RULE_COUNT: String(Object.keys(RULES).length),
   RULE_GROUPS,
-  DOG_BEFORE: esc(dog.before),
-  DOG_STAT: esc(dog.stat),
-  DOG_SUMMARY: esc(dog.summary),
-  DOG_LIST: dog.items.map((i: string) => `<li>${esc(i)}</li>`).join(""),
 });
 const css = FONT_CSS + read("site/src/site.css");
 const data = { grid, sample: [16, 12, 618, 14, 20, 316, 15, 22, 257, 13, 18] };
