@@ -54,7 +54,8 @@ runs:
       working-directory: ${{ github.action_path }}
       run: |
         npm ci --no-audit --no-fund
-        npx playwright install --with-deps chromium
+        # system deps can fail on runner images Playwright doesn't know yet; the browser alone usually runs
+        npx playwright install --with-deps chromium || npx playwright install chromium
     - name: Measure
       shell: bash
       env:
