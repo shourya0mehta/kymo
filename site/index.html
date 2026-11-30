@@ -178,45 +178,157 @@ h2 { font: 780 clamp(34px, 4.6vw, 56px)/1 var(--display); font-variation-setting
 .section-lede { color: var(--muted); font-size: 19px; max-width: 40em; margin: -14px 0 36px; text-wrap: balance; }
 h3 { font: 700 21px/1.2 var(--display); letter-spacing: -0.02em; margin: 0; }
 
-/* specimens */
-.specimens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.specimen { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
-.specimen header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+/* demos */
+/* demos: two tiny app windows per rule, looping like a screen recording.
+   Every effect is transform or opacity, so the "bad" side looks janky without causing real layout shift. */
+.demos-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: -14px 0 36px; }
+.demos-head .section-lede { margin: 0; }
+.pause { min-height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px var(--display); cursor: pointer; transition: border-color var(--t-sm) var(--ease-out); }
+.pause:hover { border-color: color-mix(in srgb, var(--cobalt) 40%, var(--line)); }
+.demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.demo-card { --T: 4.4s; --d: 0s; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.demo-card:nth-child(2) { --d: -0.6s; } .demo-card:nth-child(3) { --d: -1.2s; } .demo-card:nth-child(4) { --d: -1.8s; }
+.demo-card:nth-child(5) { --d: -2.4s; } .demo-card:nth-child(6) { --d: -3s; }
+.demo-card header { display: flex; align-items: baseline; gap: 10px; }
 .rule-id { font: 600 12px/1 var(--mono); font-stretch: 92%; color: var(--cobalt-ink); background: color-mix(in srgb, var(--cobalt) 10%, transparent); padding: 5px 8px; border-radius: 6px; }
-.stage { position: relative; height: 132px; border-radius: 10px; background: var(--paper); overflow: hidden; }
-.stage .slab { position: absolute; left: 14px; top: 44px; width: 92px; height: 44px; border-radius: 8px; background: var(--cobalt); }
-.stage .slab.glide { transition: transform var(--t-lg) var(--ease-out); }
-.stage .slab.right { transform: translateX(calc(var(--stage-w, 300px) - 120px)); }
-.stage .placeholder { position: absolute; inset: 14px; margin: 0; display: grid; place-items: center; border: 1.5px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 14px; }
-.stage .toast { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 12px 14px; border-radius: 10px; background: var(--ink); color: var(--paper); font-size: 15px; }
-.stage .toast.enter { animation: rise var(--t-md) var(--ease-out); }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-.stage .notice { position: absolute; inset: 14px; padding: 14px; border-radius: 10px; background: color-mix(in srgb, var(--amber) 14%, var(--surface)); color: var(--ink); font-size: 15px; line-height: 1.4; }
-.stage .notice.leave { animation: fall 160ms var(--ease-in) forwards; }
-@keyframes fall { to { opacity: 0; transform: translateY(-6px); } }
-.stage .pair { position: absolute; left: 14px; top: 42px; display: flex; gap: 8px; }
-.stage .pair span { display: inline-flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 15px; }
-.stage .pair span.bold { font-weight: 800; padding: 0 24px; }
-.stage .pair span.tint { background: color-mix(in srgb, var(--cobalt) 12%, var(--surface)); border-color: var(--cobalt); }
-.stage .saving { position: absolute; left: 14px; top: 42px; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
-.stage .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--cobalt); animation: spin 0.8s linear infinite; }
-@keyframes spin { to { transform: rotate(1turn); } }
-.stage .focus-target { position: absolute; left: 14px; top: 42px; height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 15px var(--display); }
-.stage .focus-target.ring:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
-.stage .focus-target.no-ring:focus { outline: none; }
-.stage .focus-target { transition: transform var(--t-sm) var(--ease-out); }
-.stage .focus-target:active { transform: scale(0.97); }
-.ab { display: flex; gap: 8px; flex-wrap: wrap; }
-.ab button {
-  min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-  font: 600 15px var(--display); cursor: pointer;
-  transition: transform var(--t-sm) var(--ease-out), border-color var(--t-sm) var(--ease-out);
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.caption { margin: 0; color: var(--muted); font-size: 15.5px; text-wrap: balance; }
+
+.mini { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper); }
+.mini.bad { border-color: color-mix(in srgb, var(--red) 35%, var(--line)); }
+.mini.good { border-color: color-mix(in srgb, var(--green) 35%, var(--line)); }
+.mini .bar { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 6px 0 9px; background: var(--sunk); border-bottom: 1px solid var(--line); }
+.mini .bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.mini .tag { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: 999px; font: 600 11px/1 var(--mono); font-stretch: 92%; }
+.mini .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mini.bad .tag { color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--surface)); }
+.mini.good .tag { color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--surface)); }
+.screen { position: relative; height: 150px; overflow: hidden; font: 600 12px/1.2 var(--display); color: var(--ink); }
+
+/* the little app inside each window */
+.screen .ln { display: block; height: 7px; margin: 0 0 9px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.screen .w70 { width: 70%; } .screen .w50 { width: 50%; } .screen .w60 { width: 60%; }
+.ui-main { position: absolute; left: 14px; right: 14px; top: 50px; }
+.ui-main.low { top: 66px; }
+.ui-top { position: absolute; left: 0; right: 0; top: 0; height: 34px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ui-menu { position: absolute; left: 10px; top: 9px; width: 20px; height: 16px; display: grid; align-content: space-between; }
+.ui-menu b { display: block; height: 2px; border-radius: 2px; background: var(--ink); }
+.ui-drawer { position: absolute; left: 0; top: 0; bottom: 0; width: 58%; padding: 48px 12px 0; background: var(--surface); border-right: 1px solid var(--line); box-shadow: 6px 0 18px rgb(18 20 28 / 0.08); z-index: 1; }
+.ui-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+.ui-copy { position: absolute; left: 14px; top: 16px; }
+.ui-toast-row { position: absolute; left: 10px; right: 10px; bottom: 14px; display: flex; justify-content: center; }
+.ui-toast { padding: 8px 12px; border-radius: 8px; background: var(--ink); color: var(--paper); }
+.ui-notice { position: absolute; left: 12px; right: 12px; top: 12px; height: 38px; display: flex; align-items: center; padding: 0 32px 0 10px; border-radius: 8px; background: color-mix(in srgb, var(--amber) 16%, var(--surface)); white-space: nowrap; overflow: hidden; }
+.ui-x { position: absolute; right: 7px; top: 9px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 5px; font-size: 16px; font-weight: 500; }
+.ui-row { position: absolute; left: 14px; top: 16px; display: flex; gap: 8px; }
+.ui-follow { width: 66px; }
+.ui-follow .bold { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; opacity: 0; }
+.ui-follow::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; border: 1px solid var(--cobalt); background: color-mix(in srgb, var(--cobalt) 12%, var(--surface)); opacity: 0; }
+.ui-field { position: absolute; left: 14px; right: 14px; top: 16px; height: 26px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+.ui-field.short { top: 52px; right: 40%; }
+.ui-save { position: absolute; left: 14px; top: 100px; width: 86px; }
+.ui-save .lab { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ui-save .s3 { opacity: 0; }
+.ui-spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--cobalt); }
+.tabs { --bw: 58px; --gap: 8px; top: 44px; gap: var(--gap); }
+.tabs .ui-btn { width: var(--bw); padding: 0; }
+.ui-ring { position: absolute; left: -4px; top: -4px; width: calc(var(--bw) + 8px); height: 36px; border: 2px solid var(--cobalt); border-radius: 10px; opacity: 0; pointer-events: none; }
+.ui-key { position: absolute; right: 12px; bottom: 12px; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 3px; background: var(--surface); font: 600 11px var(--mono); font-stretch: 92%; }
+
+/* the pointer and its click */
+[data-demo="drawer"] { --tx: 20px; --ty: 17px; }
+[data-demo="toast"] { --tx: 50px; --ty: 30px; }
+[data-demo="notice"] { --tx: calc(100% - 29px); --ty: 31px; }
+[data-demo="hover"] { --tx: 47px; --ty: 30px; }
+[data-demo="save"] { --tx: 57px; --ty: 114px; }
+.cur { position: absolute; left: var(--tx); top: var(--ty); width: 18px; height: 18px; z-index: 3; opacity: 0; pointer-events: none; }
+.cur path { fill: var(--ink); stroke: var(--surface); stroke-width: 1.4; stroke-linejoin: round; }
+.rip { position: absolute; left: var(--tx); top: var(--ty); width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid var(--cobalt); opacity: 0; z-index: 2; pointer-events: none; }
+
+/* resting picture, used with reduced motion: the moment that shows the difference */
+.bad .ui-follow .lab:first-child { opacity: 0; } .bad .ui-follow .bold { opacity: 1; } .bad .ui-msg { transform: translateX(12px); }
+.good .ui-follow::before { opacity: 1; }
+.good .ui-save .s1 { opacity: 0; } .bad .ui-save .s2 { opacity: 0; }
+.good .ui-ring { opacity: 1; transform: translateX(calc(var(--bw) + var(--gap))); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-card .cur { animation: cur var(--T) var(--d) infinite; }
+  .demo-card .cur.hov { animation-name: cur-hover; }
+  .demo-card .rip { animation: rip var(--T) var(--d) infinite; }
+  .ui-spin { animation: spin 0.8s linear infinite; }
+  [data-demo="drawer"] .bad .ui-drawer { animation: drawer-bad var(--T) var(--d) infinite; }
+  [data-demo="drawer"] .good .ui-drawer { animation: drawer-good var(--T) var(--d) infinite; }
+  [data-demo="toast"] .bad .ui-toast { animation: toast-bad var(--T) var(--d) infinite; }
+  [data-demo="toast"] .good .ui-toast { animation: toast-good var(--T) var(--d) infinite; }
+  [data-demo="notice"] .bad .ui-notice { animation: notice-bad var(--T) var(--d) infinite; }
+  [data-demo="notice"] .good .ui-notice { animation: notice-good var(--T) var(--d) infinite; }
+  [data-demo="hover"] .bad .ui-follow .lab:first-child { animation: hover-off var(--T) var(--d) infinite; }
+  [data-demo="hover"] .bad .ui-follow .bold { animation: hover-on var(--T) var(--d) infinite; }
+  [data-demo="hover"] .bad .ui-msg { animation: shove var(--T) var(--d) infinite; }
+  [data-demo="hover"] .good .ui-follow::before { animation: tint var(--T) var(--d) infinite; }
+  [data-demo="save"] .bad .s1 { animation: save-late-off var(--T) var(--d) infinite; }
+  [data-demo="save"] .good .s1 { animation: save-now-off var(--T) var(--d) infinite; }
+  [data-demo="save"] .good .s2 { animation: saving var(--T) var(--d) infinite; }
+  [data-demo="save"] .s3 { animation: saved var(--T) var(--d) infinite; }
+  [data-demo="focus"] .ui-key { animation: key var(--T) var(--d) infinite; }
+  [data-demo="focus"] .good .ui-ring { animation: ring var(--T) var(--d) infinite; }
+  .demos.held .demo-card *, .demos.held .demo-card *::before { animation-play-state: paused; }
 }
-.ab button:active { transform: scale(0.97); }
-.ab .after { border-color: var(--cobalt); color: var(--cobalt-ink); }
-.verdict { margin: 0; font: 500 12.5px/1.55 var(--mono); font-stretch: 92%; color: var(--muted); min-height: 3.1em; text-wrap: balance; }
-.verdict .bad { color: var(--red); }
-.verdict .good { color: var(--green); }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes cur {
+  0%, 4% { opacity: 0; transform: translate(64px, 56px) scale(1); }
+  8% { opacity: 1; transform: translate(64px, 56px) scale(1); animation-timing-function: var(--ease-expo); }
+  22% { transform: translate(0, 0) scale(1); }
+  24% { transform: translate(0, 0) scale(0.84); }
+  27% { transform: translate(0, 0) scale(1); }
+  68% { opacity: 1; transform: translate(0, 0) scale(1); animation-timing-function: var(--ease-in); }
+  80%, 100% { opacity: 0; transform: translate(64px, 56px) scale(1); }
+}
+@keyframes cur-hover {
+  0%, 4% { opacity: 0; transform: translate(64px, 56px); }
+  8% { opacity: 1; transform: translate(64px, 56px); animation-timing-function: var(--ease-expo); }
+  22%, 68% { opacity: 1; transform: translate(0, 0); animation-timing-function: var(--ease-in); }
+  80%, 100% { opacity: 0; transform: translate(64px, 56px); }
+}
+@keyframes rip { 0%, 24% { opacity: 0; transform: scale(0.4); } 25% { opacity: 0.9; transform: scale(0.5); } 33%, 100% { opacity: 0; transform: scale(1.5); } }
+/* bad: one-frame jumps. good: short decelerating entrances, quicker accelerating exits */
+@keyframes drawer-bad { 0%, 25% { transform: translateX(-110%); } 25.1%, 84% { transform: translateX(0); } 84.1%, 100% { transform: translateX(-110%); } }
+@keyframes drawer-good {
+  0%, 25% { transform: translateX(-110%); animation-timing-function: var(--ease-out); }
+  30.5%, 84% { transform: translateX(0); animation-timing-function: var(--ease-in); }
+  88%, 100% { transform: translateX(-110%); }
+}
+@keyframes toast-bad { 0%, 25% { opacity: 0; } 25.1%, 70% { opacity: 1; } 70.1%, 100% { opacity: 0; } }
+@keyframes toast-good {
+  0%, 25% { opacity: 0; transform: translateY(10px); animation-timing-function: var(--ease-out); }
+  29.1%, 70% { opacity: 1; transform: translateY(0); animation-timing-function: var(--ease-in); }
+  73.6%, 100% { opacity: 0; transform: translateY(6px); }
+}
+@keyframes notice-bad { 0%, 25% { opacity: 1; } 25.1%, 86% { opacity: 0; } 86.1%, 100% { opacity: 1; } }
+@keyframes notice-good {
+  0%, 25% { opacity: 1; transform: translateY(0); animation-timing-function: var(--ease-in); }
+  28.6%, 86% { opacity: 0; transform: translateY(-8px); animation-timing-function: var(--ease-out); }
+  91.5%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes hover-off { 0%, 22% { opacity: 1; } 22.1%, 70% { opacity: 0; } 70.1%, 100% { opacity: 1; } }
+@keyframes hover-on { 0%, 22% { opacity: 0; } 22.1%, 70% { opacity: 1; } 70.1%, 100% { opacity: 0; } }
+@keyframes shove { 0%, 22% { transform: translateX(0); } 22.1%, 70% { transform: translateX(12px); } 70.1%, 100% { transform: translateX(0); } }
+@keyframes tint { 0%, 22% { opacity: 0; animation-timing-function: var(--ease-out); } 25.6%, 70% { opacity: 1; animation-timing-function: var(--ease-in); } 73.2%, 100% { opacity: 0; } }
+@keyframes save-late-off { 0%, 52.3% { opacity: 1; } 52.4%, 86% { opacity: 0; } 86.1%, 100% { opacity: 1; } }
+@keyframes save-now-off { 0%, 25% { opacity: 1; } 25.1%, 86% { opacity: 0; } 86.1%, 100% { opacity: 1; } }
+@keyframes saving { 0%, 25% { opacity: 0; } 25.1%, 52.3% { opacity: 1; } 52.4%, 100% { opacity: 0; } }
+@keyframes saved { 0%, 52.3% { opacity: 0; } 52.4%, 86% { opacity: 1; } 86.1%, 100% { opacity: 0; } }
+@keyframes key {
+  0%, 17%, 20%, 42%, 45%, 67%, 70%, 100% { transform: translateY(0); }
+  18%, 43%, 68% { transform: translateY(2px); }
+}
+@keyframes ring {
+  0%, 18% { opacity: 0; transform: translateX(0); }
+  18.1%, 43% { opacity: 1; transform: translateX(0); animation-timing-function: var(--ease-out); }
+  46.6%, 68% { opacity: 1; transform: translateX(calc(var(--bw) + var(--gap))); animation-timing-function: var(--ease-out); }
+  71.6%, 88% { opacity: 1; transform: translateX(calc(2 * (var(--bw) + var(--gap)))); }
+  88.1%, 100% { opacity: 0; transform: translateX(calc(2 * (var(--bw) + var(--gap)))); }
+}
 
 /* loop */
 .loop { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
@@ -291,7 +403,7 @@ footer a { color: var(--muted); }
 @media (max-width: 980px) {
   .rule-groups { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  .specimens,   .loop { grid-template-columns: minmax(0, 1fr); }
+  .loop { grid-template-columns: minmax(0, 1fr); }
   .loop li { border-left: 0; border-top: 1px solid var(--line); }
   .loop li:first-child { border-top: 0; }
   .report-card { grid-template-columns: minmax(0, 1fr); }
@@ -300,17 +412,20 @@ footer a { color: var(--muted); }
 }
 @media (max-width: 720px) {
   .nav nav a:not(.keep) { display: none; }
-  .specimens,   .demo { gap: 8px; }
+  .demo { gap: 8px; }
+  .demos { grid-template-columns: minmax(0, 1fr); }
+  .tabs { --bw: 40px; --gap: 5px; }
+  .screen { font-size: 11px; }
+  .ui-row, .ui-copy, .ui-save, .ui-field { left: 10px; }
+  [data-demo="toast"] { --tx: 44px; } [data-demo="hover"] { --tx: 43px; } [data-demo="save"] { --tx: 53px; }
+  .pause { min-height: 44px; }
   .demo button { padding: 10px; }
   .demo button small { font-size: 10.5px; }
-    .rule-group li { grid-template-columns: 70px minmax(0, 1fr); }
+  .rule-group li { grid-template-columns: 70px minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
   .strip .draw { stroke-dashoffset: 0; }
-  .stage .slab.glide { transition: none; }
-  .stage .toast.enter { animation: fade var(--t-md) linear; }
-  @keyframes fade { from { opacity: 0; } }
 }
 @media (max-width: 560px) {
   .rec-head { align-items: flex-start; }
@@ -361,9 +476,6 @@ h1 .line > span { display: block; }
 .loop li.pre .n { color: var(--muted); }
 
 /* small answers to the pointer */
-.specimen { transition: border-color var(--t-md) var(--ease-out); }
-.specimen:hover { border-color: color-mix(in srgb, var(--cobalt) 40%, var(--line)); }
-.stage .notice { text-wrap: balance; }
 /* a flag and its value never split across lines */
 .cmd code span { white-space: nowrap; }
 .rule-group li span { text-wrap: balance; }
@@ -376,8 +488,8 @@ h1 .line > span { display: block; }
   <div class="wrap">
     <a class="brand" href="#top" aria-label="kymo home"><svg class="mark" id="navpet" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true"><path class="body" fill="var(--cobalt)" d="M12 4h40v4h-40zM8 8h48v4h-48zM4 12h56v4h-56zM4 16h12v4h-12zM24 16h16v4h-16zM48 16h12v4h-12zM4 20h12v4h-12zM24 20h16v4h-16zM48 20h12v4h-12zM4 24h12v4h-12zM24 24h16v4h-16zM48 24h12v4h-12zM4 28h56v4h-56zM4 32h56v4h-56zM4 36h24v4h-24zM32 36h28v4h-28zM4 40h4v4h-4zM28 40h4v4h-4zM36 40h8v4h-8zM56 40h4v4h-4zM4 44h32v4h-32zM40 44h4v4h-4zM48 44h12v4h-12zM4 48h36v4h-36zM44 48h16v4h-16zM8 52h48v4h-48zM12 56h8v4h-8zM44 56h8v4h-8zM12 60h8v4h-8zM44 60h8v4h-8z"/><path class="face" fill="#FFFFFF" d="M16 16h8v4h-8zM40 16h8v4h-8zM16 20h8v4h-8zM40 20h8v4h-8zM16 24h8v4h-8zM40 24h8v4h-8zM28 36h4v4h-4zM8 40h20v4h-20zM32 40h4v4h-4zM44 40h12v4h-12zM36 44h4v4h-4zM44 44h4v4h-4zM40 48h4v4h-4z"/></svg>kymo</a>
     <nav aria-label="Sections">
-      <a href="#catches">Demos</a>
       <a href="#loop">Workflow</a>
+      <a href="#catches">Demos</a>
       <a href="#rules">Rules</a>
       <a class="keep" href="#install">Install</a>
     </nav>
@@ -415,51 +527,6 @@ h1 .line > span { display: block; }
     </div>
   </section>
 
-  <section class="block" id="catches">
-    <div class="wrap">
-      <h2>Demos</h2>
-      <p class="section-lede">Press Before to feel the problem, After to feel the fix.</p>
-      <div class="specimens" data-enter="stagger">
-        <article class="specimen" data-spec="teleport">
-          <header><span class="rule-id">MOT-09</span><h3>Teleport</h3></header>
-          <div class="stage"><div class="slab"></div></div>
-          <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">Movement should glide, not jump.</p>
-        </article>
-        <article class="specimen" data-spec="pop">
-          <header><span class="rule-id">MOT-09</span><h3>Pop-in</h3></header>
-          <div class="stage"><p class="placeholder">The toast lands here.</p></div>
-          <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">New things should arrive, not appear.</p>
-        </article>
-        <article class="specimen" data-spec="vanish">
-          <header><span class="rule-id">MOT-10</span><h3>Blink-out</h3></header>
-          <div class="stage"><div class="notice">Your trial ends in 3 days. Add a card to keep this workspace.</div></div>
-          <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">Leaving things should exit, quickly.</p>
-        </article>
-        <article class="specimen" data-spec="hover">
-          <header><span class="rule-id">STAB-02</span><h3>Hover reflow</h3></header>
-          <div class="stage"><div class="pair"><span>Follow</span><span>Message</span></div></div>
-          <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">Hover should never move neighbours.</p>
-        </article>
-        <article class="specimen" data-spec="wait">
-          <header><span class="rule-id">WAIT-01</span><h3>Silent wait</h3></header>
-          <div class="stage"><div class="saving">Save profile</div></div>
-          <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">Slow saves should say so right away.</p>
-        </article>
-        <article class="specimen" data-spec="focus">
-          <header><span class="rule-id">CRAFT-02</span><h3>Invisible focus</h3></header>
-          <div class="stage"><button type="button" class="focus-target no-ring" tabindex="-1" data-kymo-ignore>Archive</button><button type="button" class="focus-target ring" tabindex="-1" hidden>Archive</button></div>
-          <div class="ab"><button type="button" class="before" data-kymo-ignore>Before</button><button type="button" class="after">After</button></div>
-          <p class="verdict" aria-live="polite">Keyboard focus should always show.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="block" id="loop">
     <div class="wrap">
       <h2>Workflow</h2>
@@ -490,6 +557,45 @@ h1 .line > span { display: block; }
           <div><h3>Verify a fix</h3><div class="cmd"><code>kymo verify <span>--before a.json</span> <span>--after b.json</span> <span>--target FEEL-01-5c130</span></code></div></div>
           <div><h3>Check a change</h3><div class="cmd"><code>kymo verify <span>--before a.json</span> <span>--after b.json</span> <span>--change</span></code></div></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="catches">
+    <div class="wrap">
+      <h2>Demos</h2>
+      <div class="demos-head"><p class="section-lede">Each demo loops. Before is what kymo flags, After is the fix.</p><button type="button" class="pause" id="demo-pause" aria-pressed="false">Pause</button></div>
+      <div class="demos" data-enter="stagger">
+        <article class="demo-card" data-demo="drawer">
+          <header><span class="rule-id">MOT-09</span><h3>Teleport</h3></header>
+          <div class="duo"><figure class="mini bad"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">Before</span></figcaption><div class="screen"><div class="ui-top"><span class="ui-menu"><b></b><b></b><b></b></span></div><div class="ui-main"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><div class="ui-drawer"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><span class="rip"></span><svg class="cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure><figure class="mini good"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">After</span></figcaption><div class="screen"><div class="ui-top"><span class="ui-menu"><b></b><b></b><b></b></span></div><div class="ui-main"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><div class="ui-drawer"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><span class="rip"></span><svg class="cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure></div>
+          <p class="caption">A drawer should slide in, not jump.</p>
+        </article>
+        <article class="demo-card" data-demo="toast">
+          <header><span class="rule-id">MOT-09</span><h3>Pop-in</h3></header>
+          <div class="duo"><figure class="mini bad"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">Before</span></figcaption><div class="screen"><span class="ui-btn ui-copy">Copy link</span><div class="ui-main low"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><div class="ui-toast-row"><span class="ui-toast">Link copied</span></div><span class="rip"></span><svg class="cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure><figure class="mini good"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">After</span></figcaption><div class="screen"><span class="ui-btn ui-copy">Copy link</span><div class="ui-main low"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><div class="ui-toast-row"><span class="ui-toast">Link copied</span></div><span class="rip"></span><svg class="cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure></div>
+          <p class="caption">A toast should rise in, not just appear.</p>
+        </article>
+        <article class="demo-card" data-demo="notice">
+          <header><span class="rule-id">MOT-10</span><h3>Blink-out</h3></header>
+          <div class="duo"><figure class="mini bad"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">Before</span></figcaption><div class="screen"><div class="ui-main low"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><div class="ui-notice">Trial ends soon<span class="ui-x">&times;</span></div><span class="rip"></span><svg class="cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure><figure class="mini good"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">After</span></figcaption><div class="screen"><div class="ui-main low"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><div class="ui-notice">Trial ends soon<span class="ui-x">&times;</span></div><span class="rip"></span><svg class="cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure></div>
+          <p class="caption">A dismissed notice should leave, not vanish.</p>
+        </article>
+        <article class="demo-card" data-demo="hover">
+          <header><span class="rule-id">STAB-02</span><h3>Hover reflow</h3></header>
+          <div class="duo"><figure class="mini bad"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">Before</span></figcaption><div class="screen"><div class="ui-row"><span class="ui-btn ui-follow"><span class="lab">Follow</span><span class="lab bold">Follow</span></span><span class="ui-btn ui-msg">Chat</span></div><div class="ui-main low"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><svg class="cur hov" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure><figure class="mini good"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">After</span></figcaption><div class="screen"><div class="ui-row"><span class="ui-btn ui-follow"><span class="lab">Follow</span><span class="lab bold">Follow</span></span><span class="ui-btn ui-msg">Chat</span></div><div class="ui-main low"><span class="ln w70"></span><span class="ln w50"></span><span class="ln w60"></span></div><svg class="cur hov" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure></div>
+          <p class="caption">Hover should never push the neighbours.</p>
+        </article>
+        <article class="demo-card" data-demo="save">
+          <header><span class="rule-id">WAIT-01</span><h3>Silent wait</h3></header>
+          <div class="duo"><figure class="mini bad"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">Before</span></figcaption><div class="screen"><span class="ui-field"></span><span class="ui-field short"></span><span class="ui-btn ui-save"><span class="lab s1">Save</span><span class="lab s2"><i class="ui-spin"></i>Saving</span><span class="lab s3">Saved</span></span><span class="rip"></span><svg class="cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure><figure class="mini good"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">After</span></figcaption><div class="screen"><span class="ui-field"></span><span class="ui-field short"></span><span class="ui-btn ui-save"><span class="lab s1">Save</span><span class="lab s2"><i class="ui-spin"></i>Saving</span><span class="lab s3">Saved</span></span><span class="rip"></span><svg class="cur" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1.5v15.2l4.1-3.9 2.6 5.8 2.7-1.2-2.6-5.7 5.7-.2z" /></svg></div></figure></div>
+          <p class="caption">A slow save should say so right away.</p>
+        </article>
+        <article class="demo-card" data-demo="focus">
+          <header><span class="rule-id">CRAFT-02</span><h3>Invisible focus</h3></header>
+          <div class="duo"><figure class="mini bad"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">Before</span></figcaption><div class="screen"><div class="ui-row tabs"><span class="ui-btn">Edit</span><span class="ui-btn">Share</span><span class="ui-btn">Move</span><span class="ui-ring"></span></div><span class="ui-key">Tab</span></div></figure><figure class="mini good"><figcaption class="bar"><i></i><i></i><i></i><span class="tag">After</span></figcaption><div class="screen"><div class="ui-row tabs"><span class="ui-btn">Edit</span><span class="ui-btn">Share</span><span class="ui-btn">Move</span><span class="ui-ring"></span></div><span class="ui-key">Tab</span></div></figure></div>
+          <p class="caption">Tabbing should always show where you are.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -745,98 +851,20 @@ open .kymo/report.html</pre></div>
     setTimeout(() => frozen.classList.remove("done"), 600);
   });
 
-  // ---------- specimens: Before is the planted problem, After is the fix ----------
-  const say = (spec, html) => { spec.querySelector(".verdict").innerHTML = html; };
-  const specs = {
-    teleport(spec, fixed) {
-      const stage = spec.querySelector(".stage"), slab = spec.querySelector(".slab");
-      const dist = Math.round(stage.clientWidth - 92 - 28);
-      const right = !slab.dataset.right;
-      slab.classList.toggle("glide", fixed);
-      slab.dataset.right = right ? "1" : "";
-      slab.style.transform = right ? `translateX(${dist}px)` : "";
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> Slides ${dist} px in 240 ms, easing out.`
-        : `<span class="bad">MOT-09</span> Jumped ${dist} px in one frame.`);
-    },
-    pop(spec, fixed) {
-      const stage = spec.querySelector(".stage");
-      const t = document.createElement("div");
-      t.className = `toast${fixed ? " enter" : ""}`;
-      t.textContent = "Link copied to your clipboard";
-      stage.replaceChildren(t);
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> Rises and fades in over 180 ms.`
-        : `<span class="bad">MOT-09</span> Appeared fully formed, ${((t.offsetWidth * t.offsetHeight) / (innerWidth * innerHeight) * 100).toFixed(1)}% of the screen.`);
-    },
-    vanish(spec, fixed) {
-      const stage = spec.querySelector(".stage");
-      const n = stage.querySelector(".notice");
-      if (!n) {
-        const back = document.createElement("div");
-        back.className = "notice";
-        back.textContent = "Your trial ends in 3 days. Add a card to keep this workspace.";
-        stage.replaceChildren(back);
-        say(spec, "Back again. Dismiss it to compare.");
-        return;
-      }
-      if (fixed) {
-        n.classList.add("leave");
-        n.addEventListener("animationend", () => n.remove(), { once: true });
-      } else n.remove();
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> Fades out in 160 ms, then leaves.`
-        : `<span class="bad">MOT-10</span> Vanished in one frame, no exit.`);
-    },
-    hover(spec, fixed) {
-      const [a, b] = spec.querySelectorAll(".pair span");
-      const x0 = b.getBoundingClientRect().left;
-      a.classList.remove("bold", "tint");
-      a.classList.add(fixed ? "tint" : "bold");
-      const moved = Math.round(b.getBoundingClientRect().left - x0);
-      setTimeout(() => a.classList.remove("bold", "tint"), 1100);
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> Only the colour changes.`
-        : `<span class="bad">STAB-02</span> Hover pushed Message ${moved} px right.`);
-    },
-    wait(spec, fixed) {
-      const s = spec.querySelector(".saving");
-      clearTimeout(s._t);
-      if (fixed) {
-        s.innerHTML = `<span class="spin" aria-hidden="true"></span>Saving...`;
-        say(spec, `<span class="good">Passes.</span> Says Saving at once, then Saved.`);
-      } else {
-        s.textContent = "Save profile";
-        say(spec, `Waiting... nothing has changed.`);
-      }
-      s._t = setTimeout(() => {
-        s.textContent = "Saved";
-        if (!fixed) say(spec, `<span class="bad">WAIT-01</span> Nothing changed for 1.2 s.`);
-        s._t = setTimeout(() => { s.textContent = "Save profile"; }, 1400);
-      }, 1200);
-    },
-    focus(spec, fixed) {
-      const [bare, ringed] = spec.querySelectorAll(".focus-target");
-      bare.hidden = fixed;
-      ringed.hidden = !fixed;
-      (fixed ? ringed : bare).focus({ focusVisible: true });
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> A 2 px ring shows focus.`
-        : `<span class="bad">CRAFT-02</span> Focused, but looks the same.`);
-    },
-  };
-  // the Archive buttons answer a press too; a demo button that does nothing is a dead click
-  for (const b of document.querySelectorAll(".focus-target")) {
-    b.addEventListener("click", () => {
-      clearTimeout(b._t);
-      b.textContent = "Archived";
-      b._t = setTimeout(() => (b.textContent = "Archive"), 1400);
+  // ---------- demos: loop only while on screen, and let people stop them ----------
+  const demos = $(".demos"), pauseBtn = $("#demo-pause");
+  if (demos && pauseBtn) {
+    let onScreen = false, paused = false;
+    const sync = () => demos.classList.toggle("held", paused || !onScreen);
+    sync();
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(demos);
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? "Play" : "Pause";
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      sync();
     });
-  }
-  for (const spec of document.querySelectorAll(".specimen")) {
-    const run = specs[spec.dataset.spec];
-    spec.querySelector(".before").addEventListener("click", () => run(spec, false));
-    spec.querySelector(".after").addEventListener("click", () => run(spec, true));
+    if (reduce.matches) pauseBtn.hidden = true;
   }
 
   // ---------- nav hairline once the page scrolls, without a scroll handler ----------

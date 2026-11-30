@@ -197,98 +197,20 @@
     setTimeout(() => frozen.classList.remove("done"), 600);
   });
 
-  // ---------- specimens: Before is the planted problem, After is the fix ----------
-  const say = (spec, html) => { spec.querySelector(".verdict").innerHTML = html; };
-  const specs = {
-    teleport(spec, fixed) {
-      const stage = spec.querySelector(".stage"), slab = spec.querySelector(".slab");
-      const dist = Math.round(stage.clientWidth - 92 - 28);
-      const right = !slab.dataset.right;
-      slab.classList.toggle("glide", fixed);
-      slab.dataset.right = right ? "1" : "";
-      slab.style.transform = right ? `translateX(${dist}px)` : "";
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> Slides ${dist} px in 240 ms, easing out.`
-        : `<span class="bad">MOT-09</span> Jumped ${dist} px in one frame.`);
-    },
-    pop(spec, fixed) {
-      const stage = spec.querySelector(".stage");
-      const t = document.createElement("div");
-      t.className = `toast${fixed ? " enter" : ""}`;
-      t.textContent = "Link copied to your clipboard";
-      stage.replaceChildren(t);
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> Rises and fades in over 180 ms.`
-        : `<span class="bad">MOT-09</span> Appeared fully formed, ${((t.offsetWidth * t.offsetHeight) / (innerWidth * innerHeight) * 100).toFixed(1)}% of the screen.`);
-    },
-    vanish(spec, fixed) {
-      const stage = spec.querySelector(".stage");
-      const n = stage.querySelector(".notice");
-      if (!n) {
-        const back = document.createElement("div");
-        back.className = "notice";
-        back.textContent = "Your trial ends in 3 days. Add a card to keep this workspace.";
-        stage.replaceChildren(back);
-        say(spec, "Back again. Dismiss it to compare.");
-        return;
-      }
-      if (fixed) {
-        n.classList.add("leave");
-        n.addEventListener("animationend", () => n.remove(), { once: true });
-      } else n.remove();
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> Fades out in 160 ms, then leaves.`
-        : `<span class="bad">MOT-10</span> Vanished in one frame, no exit.`);
-    },
-    hover(spec, fixed) {
-      const [a, b] = spec.querySelectorAll(".pair span");
-      const x0 = b.getBoundingClientRect().left;
-      a.classList.remove("bold", "tint");
-      a.classList.add(fixed ? "tint" : "bold");
-      const moved = Math.round(b.getBoundingClientRect().left - x0);
-      setTimeout(() => a.classList.remove("bold", "tint"), 1100);
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> Only the colour changes.`
-        : `<span class="bad">STAB-02</span> Hover pushed Message ${moved} px right.`);
-    },
-    wait(spec, fixed) {
-      const s = spec.querySelector(".saving");
-      clearTimeout(s._t);
-      if (fixed) {
-        s.innerHTML = `<span class="spin" aria-hidden="true"></span>Saving...`;
-        say(spec, `<span class="good">Passes.</span> Says Saving at once, then Saved.`);
-      } else {
-        s.textContent = "Save profile";
-        say(spec, `Waiting... nothing has changed.`);
-      }
-      s._t = setTimeout(() => {
-        s.textContent = "Saved";
-        if (!fixed) say(spec, `<span class="bad">WAIT-01</span> Nothing changed for 1.2 s.`);
-        s._t = setTimeout(() => { s.textContent = "Save profile"; }, 1400);
-      }, 1200);
-    },
-    focus(spec, fixed) {
-      const [bare, ringed] = spec.querySelectorAll(".focus-target");
-      bare.hidden = fixed;
-      ringed.hidden = !fixed;
-      (fixed ? ringed : bare).focus({ focusVisible: true });
-      say(spec, fixed
-        ? `<span class="good">Passes.</span> A 2 px ring shows focus.`
-        : `<span class="bad">CRAFT-02</span> Focused, but looks the same.`);
-    },
-  };
-  // the Archive buttons answer a press too; a demo button that does nothing is a dead click
-  for (const b of document.querySelectorAll(".focus-target")) {
-    b.addEventListener("click", () => {
-      clearTimeout(b._t);
-      b.textContent = "Archived";
-      b._t = setTimeout(() => (b.textContent = "Archive"), 1400);
+  // ---------- demos: loop only while on screen, and let people stop them ----------
+  const demos = $(".demos"), pauseBtn = $("#demo-pause");
+  if (demos && pauseBtn) {
+    let onScreen = false, paused = false;
+    const sync = () => demos.classList.toggle("held", paused || !onScreen);
+    sync();
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(demos);
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? "Play" : "Pause";
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      sync();
     });
-  }
-  for (const spec of document.querySelectorAll(".specimen")) {
-    const run = specs[spec.dataset.spec];
-    spec.querySelector(".before").addEventListener("click", () => run(spec, false));
-    spec.querySelector(".after").addEventListener("click", () => run(spec, true));
+    if (reduce.matches) pauseBtn.hidden = true;
   }
 
   // ---------- nav hairline once the page scrolls, without a scroll handler ----------
